@@ -804,3 +804,43 @@ footer a {
 .feature-card h3 {
     color: #00d9ff;
 }
+
+/* FIX TOMBOL GROWRUSH */
+
+a.btn,
+a.btn.primary,
+a.btn.secondary,
+.hero a,
+.download-section a {
+    color: #061426 !important;
+    background: #00d9ff !important;
+    border: 1px solid #00d9ff !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+a.btn:hover,
+.hero a:hover,
+.download-section a:hover {
+    color: #ffffff !important;
+    background: #008cff !important;
+}
+
+/* SEND REPORT */
+.report-section button,
+.report-section button[type="submit"],
+#report-form button {
+    color: #061426 !important;
+    background: #00d9ff !important;
+    border: 1px solid #00d9ff !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Pastikan teks tombol terlihat */
+a.btn *,
+#report-form button * {
+    color: inherit !important;
+}
