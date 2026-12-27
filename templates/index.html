@@ -1,4 +1,4 @@
-
+<CodeBlock language="html" editable>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,20 +7,135 @@
     <title>GrowRush | Fantasy Gaming</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <style>
-        .download-section {
+<style>
+        /* ==============================
+           MOBILE NAVIGATION TABS
+        ============================== */
+
+.navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+.navbar nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+.navbar nav a {
+            white-space: nowrap;
+            padding: 10px 14px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            transition: .25s;
+        }
+
+.navbar nav a:hover {
+            color: #00d9ff;
+            background: rgba(0,217,255,.1);
+            border-color: rgba(0,217,255,.25);
+        }
+
+@media(max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                padding: 15px;
+            }
+
+.navbar .logo {
+                align-self: center;
+            }
+
+.navbar nav {
+                display: flex;
+                width: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+                flex-wrap: nowrap;
+                gap: 8px;
+                padding: 5px 0 10px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+.navbar nav::-webkit-scrollbar {
+                display: none;
+            }
+
+.navbar nav a {
+                flex: 0 0 auto;
+                padding: 10px 14px;
+                font-size: 13px;
+                background: #101f3a;
+                border: 1px solid rgba(0,217,255,.2);
+                border-radius: 9px;
+            }
+        }
+
+/* ==============================
+           DOWNLOAD SECTION
+        ============================== */
+
+.download-section {
             background: #070d1b;
         }
 
-        .platform-selector {
+        /* MAIN DOWNLOAD TABS */
+
+.download-main-tabs {
+            display: flex;
+            gap: 12px;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+.download-main-tab {
+            flex: 1;
+            padding: 16px;
+            background: #101f3a;
+            border: 1px solid rgba(0,217,255,.2);
+            border-radius: 11px;
+            color: #bdcfe3;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .25s;
+        }
+
+.download-main-tab:hover,
+        .download-main-tab.active {
+            background: rgba(0,217,255,.12);
+            border-color: #00d9ff;
+            color: #00d9ff;
+            box-shadow: 0 0 18px rgba(0,217,255,.15);
+        }
+
+.download-main-content {
+            display: none;
+        }
+
+.download-main-content.active {
+            display: block;
+            animation: panelFade .3s ease;
+        }
+
+        /* PLATFORM SELECTOR */
+
+.platform-selector {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 14px;
-            max-width: 1050px;
+            max-width: 900px;
             margin: 35px auto;
         }
 
-        .platform-btn {
+.platform-btn {
             padding: 20px 12px;
             background: #101f3a;
             border: 1px solid rgba(0,217,255,.2);
@@ -33,7 +148,7 @@
             transition: .25s;
         }
 
-        .platform-btn:hover,
+.platform-btn:hover,
         .platform-btn.active {
             background: rgba(0,217,255,.12);
             border-color: #00d9ff;
@@ -41,7 +156,9 @@
             box-shadow: 0 0 18px rgba(0,217,255,.15);
         }
 
-        .platform-panel {
+        /* PLATFORM PANELS */
+
+.platform-panel {
             display: none;
             max-width: 800px;
             margin: 25px auto 0;
@@ -52,43 +169,49 @@
             border-radius: 16px;
         }
 
-        .platform-panel.active {
+.platform-panel.active {
             display: block;
             animation: panelFade .3s ease;
         }
 
-        @keyframes panelFade {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+@keyframes panelFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .platform-panel h3 {
+.platform-panel h3 {
             color: #00d9ff;
             margin-bottom: 20px;
         }
 
-        .platform-step {
+.platform-step {
             padding: 17px 0;
             border-bottom: 1px solid rgba(255,255,255,.08);
         }
 
-        .platform-step:last-child {
+.platform-step:last-child {
             border-bottom: none;
         }
 
-        .platform-step h4 {
+.platform-step h4 {
             color: #f0f7ff;
             margin: 0 0 8px;
             font-size: 16px;
         }
 
-        .platform-step p {
+.platform-step p {
             color: #bdcfe3;
             line-height: 1.7;
             margin: 0;
         }
 
-        .platform-step code {
+.platform-step code {
             display: inline-block;
             background: #071426;
             color: #00e5ff;
@@ -98,7 +221,7 @@
             word-break: break-word;
         }
 
-        .platform-action {
+.platform-action {
             display: inline-block;
             margin-top: 12px;
             padding: 11px 18px;
@@ -113,19 +236,21 @@
             transition: .2s;
         }
 
-        .platform-action:hover {
+.platform-action:hover {
             background: #008cff;
             color: white !important;
             transform: translateY(-2px);
         }
 
-        .platform-tabs {
+        /* NESTED TABS */
+
+.platform-tabs {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
         }
 
-        .platform-tab {
+.platform-tab {
             flex: 1;
             padding: 12px;
             background: #071426;
@@ -137,21 +262,23 @@
             font-family: inherit;
         }
 
-        .platform-tab.active {
+.platform-tab.active {
             color: #00d9ff;
             border-color: #00d9ff;
             background: rgba(0,217,255,.1);
         }
 
-        .platform-tab-content {
+.platform-tab-content {
             display: none;
         }
 
-        .platform-tab-content.active {
+.platform-tab-content.active {
             display: block;
         }
 
-        .platform-note {
+        /* INFO BOX */
+
+.platform-note {
             margin-top: 20px;
             padding: 13px;
             background: rgba(0,217,255,.07);
@@ -161,11 +288,13 @@
             font-size: 13px;
         }
 
-        .certificate-warning {
+        /* CERTIFICATE WARNING */
+
+.certificate-warning {
             margin: 0 0 22px;
             padding: 17px;
-            background: rgba(255, 155, 45, .09);
-            border: 1px solid rgba(255, 155, 45, .45);
+            background: rgba(255,155,45,.09);
+            border: 1px solid rgba(255,155,45,.45);
             border-left: 4px solid #ff9b2d;
             border-radius: 9px;
             color: #f0dfc9;
@@ -173,35 +302,77 @@
             font-size: 14px;
         }
 
-        .certificate-warning strong {
+.certificate-warning strong {
             display: block;
             color: #ffbd70;
             margin-bottom: 7px;
             font-size: 15px;
         }
 
-        .platform-subtitle {
+.platform-subtitle {
             color: #9bb4ce;
             margin-bottom: 20px;
         }
 
-        @media(max-width: 850px) {
-            .platform-selector {
-                grid-template-columns: repeat(3, 1fr);
-            }
+        /* APK DOWNLOAD */
+
+.apk-download-card {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 25px;
+            background: #071426;
+            border: 1px solid rgba(0,217,255,.2);
+            border-radius: 12px;
         }
 
-        @media(max-width: 650px) {
+.apk-download-card h4 {
+            color: #f0f7ff;
+            margin-bottom: 10px;
+        }
+
+.apk-download-card p {
+            color: #bdcfe3;
+            line-height: 1.7;
+        }
+
+        /* MOBILE DOWNLOAD */
+
+@media(max-width: 850px) {
             .platform-selector {
                 grid-template-columns: repeat(2, 1fr);
             }
+        }
 
-            .platform-panel {
+@media(max-width: 650px) {
+            .download-main-tabs {
+                gap: 8px;
+            }
+
+.download-main-tab {
+                padding: 14px 8px;
+                font-size: 12px;
+            }
+
+.platform-panel {
                 padding: 20px;
             }
 
-            .platform-tabs {
-                flex-direction: column;
+.platform-tabs {
+                flex-direction: row;
+            }
+
+.platform-tab {
+                padding: 11px 6px;
+                font-size: 12px;
+            }
+
+.platform-btn {
+                padding: 16px 8px;
+                font-size: 13px;
+            }
+
+.apk-download-card {
+                padding: 18px;
             }
         }
     </style>
@@ -209,10 +380,12 @@
 
 <body>
 
+<!-- NAVBAR -->
+
 <header class="navbar">
     <a href="/" class="logo">GROW<span>RUSH</span></a>
 
-    <nav>
+<nav>
         <a href="#dashboard">Dashboard</a>
         <a href="#community">Community</a>
         <a href="#players">Players</a>
@@ -226,14 +399,15 @@
 <section class="hero" id="dashboard">
     <div class="hero-content">
         <p class="tagline">WELCOME TO THE WORLD</p>
+
         <h1>EXPLORE THE<br><span>UNKNOWN</span></h1>
 
-        <p class="hero-description">
+<p class="hero-description">
             Enter a new adventure. Discover worlds, meet players,
             and become part of the GrowRush community.
         </p>
 
-        <div class="hero-buttons">
+<div class="hero-buttons">
             <a href="#download" class="btn primary">GET STARTED</a>
             <a href="#community" class="btn secondary">COMMUNITY</a>
         </div>
@@ -248,12 +422,12 @@
         <p>REGISTERED PLAYERS</p>
     </div>
 
-    <div class="stat-card">
+<div class="stat-card">
         <h2 id="report-count">0</h2>
         <p>REPORTS RECEIVED</p>
     </div>
 
-    <div class="stat-card">
+<div class="stat-card">
         <h2>ONLINE</h2>
         <p>WEBSITE STATUS</p>
     </div>
@@ -263,46 +437,46 @@
 
 <section class="section live-section" id="live-server">
 
-    <p class="section-tag">REAL TIME CONNECTION</p>
+<p class="section-tag">REAL TIME CONNECTION</p>
     <h2>GROWRUSH LIVE SERVER</h2>
 
-    <p class="section-description">
+<p class="section-description">
         Watch the current status of our game server.
     </p>
 
     <div class="live-server-card">
 
-        <div class="live-server-header">
+<div class="live-server-header">
             <div>
                 <h3>GROWRUSH STATUS</h3>
                 <p>GTPS CLOUD</p>
             </div>
 
-            <span id="server-status" class="server-offline">
+<span id="server-status" class="server-offline">
                 Connecting...
             </span>
         </div>
 
         <div class="live-server-content">
 
-            <div class="live-player-box">
+<div class="live-player-box">
                 <span class="live-dot"></span>
                 <h2 id="server-player-count">0</h2>
                 <p>PLAYERS ONLINE</p>
             </div>
 
-            <div class="live-info">
+<div class="live-info">
                 <div>
                     <span>SERVER STATUS</span>
                     <strong id="server-status-copy">Checking...</strong>
                 </div>
 
-                <div>
+<div>
                     <span>LAST UPDATE</span>
                     <strong id="server-updated">Waiting for data...</strong>
                 </div>
 
-                <div>
+<div>
                     <span>CONNECTION</span>
                     <strong>GrowRush API</strong>
                 </div>
@@ -310,542 +484,727 @@
 
         </div>
 
-        <div class="live-server-footer">
+<div class="live-server-footer">
             <span>LIVE SERVER MONITOR</span>
             <span>Auto refresh: 5 seconds</span>
         </div>
 
-    </div>
+</div>
 </section>
 
 <!-- COMMUNITY -->
 
 <section class="section" id="community">
-    <p class="section-tag">BE PART OF US</p>
+
+<p class="section-tag">BE PART OF US</p>
     <h2>OUR COMMUNITY</h2>
 
-    <p class="section-description">
+<p class="section-description">
         Connect with other players and stay updated with GrowRush.
     </p>
 
     <div class="feature-grid">
-        <div class="feature-card">
+
+<div class="feature-card">
             <h3>Discord</h3>
             <p>Meet the community and chat with other players.</p>
             <a href="#" class="text-link">JOIN COMMUNITY →</a>
         </div>
 
-        <div class="feature-card">
+<div class="feature-card">
             <h3>Updates</h3>
             <p>Stay informed about the latest announcements.</p>
             <a href="#" class="text-link">COMING SOON →</a>
         </div>
-    </div>
+
+</div>
 </section>
 
 <!-- PLAYERS -->
 
 <section class="section players-section" id="players">
-    <p class="section-tag">THE ADVENTURERS</p>
+
+<p class="section-tag">THE ADVENTURERS</p>
     <h2>PLAYERS</h2>
 
-    <p class="section-description">
+<p class="section-description">
         Meet the GrowRush registered players.
     </p>
 
-    <div id="players-list" class="players-list">
+<div id="players-list" class="players-list">
         <p>Loading players...</p>
     </div>
+
 </section>
 
 <!-- DOWNLOAD & HOW TO PLAY -->
 
 <section class="section download-section" id="download">
 
-    <p class="section-tag">START YOUR JOURNEY</p>
+<p class="section-tag">START YOUR JOURNEY</p>
     <h2>DOWNLOAD & HOW TO PLAY</h2>
 
-    <p class="section-description">
-        Choose your platform and follow the instructions to connect to GrowRush.
+<p class="section-description">
+        Download Growtopia or choose your platform to learn how to connect.
     </p>
 
-    <!-- MAIN PLATFORM SELECTOR -->
+    <!-- MAIN TABS -->
 
-    <div class="platform-selector">
+    <div class="download-main-tabs">
 
-        <button class="platform-btn active" data-platform="android">
-            ANDROID
+<button type="button"
+                class="download-main-tab active"
+                data-main-tab="download">
+            DOWNLOAD
         </button>
 
-        <button class="platform-btn" data-platform="ios">
-            iOS
-        </button>
-
-        <button class="platform-btn" data-platform="windows">
-            WINDOWS
-        </button>
-
-        <button class="platform-btn" data-platform="macos">
-            macOS
-        </button>
-
-        <button class="platform-btn" data-platform="apk">
-            DOWNLOAD APK
+<button type="button"
+                class="download-main-tab"
+                data-main-tab="howtoplay">
+            HOW TO PLAY
         </button>
 
     </div>
 
-    <!-- ANDROID -->
+<!-- ==========================
+         DOWNLOAD TAB
+    =========================== -->
 
-    <div class="platform-panel active" id="platform-android">
+<div class="download-main-content active"
+         data-main-content="download">
 
-        <h3>ANDROID — HOW TO PLAY</h3>
-        <p class="platform-subtitle">
-            Follow these steps to connect to GrowRush on Android.
-        </p>
+        <div class="platform-panel active">
 
-        <div class="platform-step">
-            <h4>1. Install PowerTunnel</h4>
-            <p>
-                Download from the official releases and install the APK.
+            <h3>GROWTOPIA APK DOWNLOAD</h3>
+
+<p class="platform-subtitle">
+                Download GrowtopiaFixed.apk for Android.
             </p>
-            <a class="platform-action"
-               href="https://github.com/krlvm/PowerTunnel-Android/releases"
-               target="_blank" rel="noopener">
-                DOWNLOAD POWERTUNNEL
-            </a>
-        </div>
 
-        <div class="platform-step">
-            <h4>2. Configure Host Settings</h4>
-            <p>
-                Open PowerTunnel → ☰ → Host Settings → Host list URL.
-            </p>
-        </div>
+            <div class="apk-download-card">
 
-        <div class="platform-step">
-            <h4>3. Paste URL</h4>
-            <p>
-                Click Copy URL and paste it into PowerTunnel.
-            </p>
-            <button class="platform-action copy-action"
-                    data-copy="https://dash.gtps.cloud/android/355">
-                COPY HOST URL
-            </button>
-        </div>
+                <h4>GrowtopiaFixed.apk</h4>
 
-        <div class="platform-step">
-            <h4>4. Start</h4>
-            <p>
-                Set Update period to On start, then press Start.
-            </p>
-        </div>
+<p>
+                    Download the GrowRush-compatible Growtopia APK
+                    using the button below.
+                </p>
 
-        <div class="platform-step">
-            <h4>5. Launch Growtopia</h4>
-            <p>
-                Open the installed Growtopia.apk and click Play.
-            </p>
-        </div>
+<a class="platform-action"
+   href="https://www.mediafire.com/file/wglv6eeqzfnvdk6/GrowtopiaFixed.apk/file"
+   target="_blank"
+   rel="noopener">
+DOWNLOAD GROWTOPIA APK
+</a>
 
-        <div class="platform-note">
-            <strong>Custom APK Required</strong><br>
-            Growtopia v5.59 and newer require the GTPS Cloud Android APK
-            to connect. Installing the GTPS Root CA is no longer required
-            on Android.
+            </div>
+
         </div>
 
     </div>
 
-    <!-- iOS -->
+<!-- ==========================
+         HOW TO PLAY TAB
+    =========================== -->
 
-    <div class="platform-panel" id="platform-ios">
+<div class="download-main-content"
+         data-main-content="howtoplay">
 
-        <h3>iOS — HOW TO PLAY</h3>
-        <p class="platform-subtitle">
-            Complete the certificate installation and GrowHosts setup.
-        </p>
+        <!-- PLATFORM SELECTOR -->
 
-        <div class="platform-tabs">
-            <button class="platform-tab active"
-                    data-tab-group="ios"
-                    data-tab="certificate">
-                CERTIFICATE
+        <div class="platform-selector">
+
+<button type="button"
+                    class="platform-btn active"
+                    data-platform="android">
+                ANDROID
             </button>
 
-            <button class="platform-tab"
-                    data-tab-group="ios"
-                    data-tab="setup">
-                SETUP
+<button type="button"
+                    class="platform-btn"
+                    data-platform="ios">
+                iOS
             </button>
+
+<button type="button"
+                    class="platform-btn"
+                    data-platform="windows">
+                WINDOWS
+            </button>
+
+<button type="button"
+                    class="platform-btn"
+                    data-platform="macos">
+                macOS
+            </button>
+
         </div>
 
-        <!-- iOS CERTIFICATE -->
+        <!-- ANDROID -->
 
-        <div class="platform-tab-content active"
-             data-tab-content="ios-certificate">
+        <div class="platform-panel active" id="platform-android">
 
-            <div class="certificate-warning">
-                <strong>Certificate Required — Growtopia v5.59+</strong>
+            <h3>ANDROID — HOW TO PLAY</h3>
 
-                Newer Growtopia versions require the GTPS Cloud certificate
-                to be trusted before connecting on this platform.
+<p class="platform-subtitle">
+                Follow these steps to connect to GrowRush on Android.
+            </p>
 
-                <br><br>
+<div class="platform-step">
+                <h4>1. Install PowerTunnel</h4>
 
-                <b>Security notice:</b>
-                Only install the certificate downloaded directly from
-                GTPS Cloud. Never install a certificate sent to you by
-                another player or an unknown website.
-            </div>
-
-            <div class="platform-step">
-                <h4>1. Download the Certificate</h4>
-                <p>
-                    Open the certificate link in Safari.
-                    iOS should show that a profile has been downloaded.
+<p>
+                    Download from the official releases and install the APK.
                 </p>
 
-                <a class="platform-action"
-                   href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD CERTIFICATE
-                </a>
-            </div>
+<a class="platform-action"
+       href="https://github.com/krlvm/PowerTunnel-Android/releases"
+       target="_blank"
+       rel="noopener">
+DOWNLOAD POWERTUNNEL
+</a>
 
-            <div class="platform-step">
-                <h4>2. Install the Profile</h4>
-                <p>
-                    Open Settings → General → VPN & Device Management.
-                    Select the downloaded GTPS Cloud profile → Install.
+</div>
+
+
+<div class="platform-step">
+                <h4>2. Configure Host Settings</h4>
+
+<p>
+                    Open PowerTunnel → ☰ → Host Settings → Host list URL.
                 </p>
             </div>
 
-            <div class="platform-step">
-                <h4>3. Enable Full Trust</h4>
-                <p>
-                    Open Settings → General → About →
-                    Certificate Trust Settings.
+<div class="platform-step">
+                <h4>3. Paste URL</h4>
+
+<p>
+                    Click Copy URL and paste it into PowerTunnel.
+                </p>
+
+<button type="button"
+            class="platform-action copy-action"
+            data-copy="https://dash.gtps.cloud/android/355">
+COPY HOST URL
+</button>
+
+</div>
+
+
+<div class="platform-step">
+                <h4>4. Start</h4>
+
+<p>
+                    Set Update period to On start, then press Start.
+                </p>
+            </div>
+
+<div class="platform-step">
+                <h4>5. Launch Growtopia</h4>
+
+<p>
+                    Open the installed Growtopia.apk and click Play.
+                </p>
+            </div>
+
+<div class="platform-note">
+                <strong>Custom APK Required</strong><br>
+                Growtopia v5.59 and newer require the GTPS Cloud Android APK
+                to connect. Installing the GTPS Root CA is no longer required
+                on Android.
+            </div>
+
+        </div>
+
+        <!-- iOS -->
+
+        <div class="platform-panel" id="platform-ios">
+
+            <h3>iOS — HOW TO PLAY</h3>
+
+<p class="platform-subtitle">
+                Complete the certificate installation and GrowHosts setup.
+            </p>
+
+            <div class="platform-tabs">
+
+<button type="button"
+                        class="platform-tab active"
+                        data-tab-group="ios"
+                        data-tab="certificate">
+                    CERTIFICATE
+                </button>
+
+<button type="button"
+                        class="platform-tab"
+                        data-tab-group="ios"
+                        data-tab="setup">
+                    SETUP
+                </button>
+
+            </div>
+
+            <!-- iOS CERTIFICATE -->
+
+<div class="platform-tab-content active"
+                 data-tab-content="ios-certificate">
+
+                <div class="certificate-warning">
+
+                    <strong>Certificate Required — Growtopia v5.59+</strong>
+
+Newer Growtopia versions require the GTPS Cloud certificate
+                    to be trusted before connecting on this platform.
+
                     <br><br>
-                    Enable Full Trust for GTPS Root CA.
-                    Installing the profile alone is not enough.
-                </p>
+
+<b>Security notice:</b>
+                    Only install the certificate downloaded directly from
+                    GTPS Cloud. Never install a certificate sent to you by
+                    another player or an unknown website.
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>1. Download the Certificate</h4>
+
+<p>
+                        Open the certificate link in Safari.
+                        iOS should show that a profile has been downloaded.
+                    </p>
+
+<a class="platform-action"
+   href="https://dash.gtps.cloud/gtps-root-ca.crt"
+   target="_blank"
+   rel="noopener">
+DOWNLOAD CERTIFICATE
+</a>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>2. Install the Profile</h4>
+
+<p>
+                        Open Settings → General → VPN & Device Management.
+                        Select the downloaded GTPS Cloud profile → Install.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>3. Enable Full Trust</h4>
+
+<p>
+                        Open Settings → General → About →
+                        Certificate Trust Settings.
+                        <br><br>
+                        Enable Full Trust for GTPS Root CA.
+                        Installing the profile alone is not enough.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>4. Continue Setup</h4>
+
+<p>
+                        Once Full Trust is enabled, continue with the
+                        GrowHosts setup in the next tab.
+                    </p>
+
+                </div>
+
             </div>
 
-            <div class="platform-step">
-                <h4>4. Continue Setup</h4>
-                <p>
-                    Once Full Trust is enabled, continue with the
-                    GrowHosts setup in the next tab.
-                </p>
-            </div>
+            <!-- iOS SETUP -->
 
-        </div>
+<div class="platform-tab-content"
+                 data-tab-content="ios-setup">
 
-        <!-- iOS SETUP -->
+                <div class="platform-step">
 
-        <div class="platform-tab-content"
-             data-tab-content="ios-setup">
+                    <h4>1. Install GrowHosts</h4>
 
-            <div class="platform-step">
-                <h4>1. Install GrowHosts</h4>
-                <p>
-                    Install GrowHosts on your iPhone using the TestFlight link below.
-                </p>
+<p>
+                        Install GrowHosts on your iPhone using the TestFlight link below.
+                    </p>
 
-                <a class="platform-action"
-                   href="https://testflight.apple.com/join/AUT1cfFF"
-                   target="_blank" rel="noopener">
-                    INSTALL GROWHOSTS
-                </a>
-            </div>
+<a class="platform-action"
+   href="https://testflight.apple.com/join/AUT1cfFF"
+   target="_blank"
+   rel="noopener">
+INSTALL GROWHOSTS
+</a>
 
-            <div class="platform-step">
-                <h4>2. Enter the Server IP</h4>
-                <p>
-                    Open GrowHosts and enter the server IP address in the app.
-                </p>
+                </div>
 
-                <code>91.134.85.13</code>
+                <div class="platform-step">
 
-                <br>
+                    <h4>2. Enter the Server IP</h4>
 
-                <button class="platform-action copy-action"
-                        data-copy="91.134.85.13">
-                    COPY SERVER IP
-                </button>
-            </div>
+<p>
+                        Open GrowHosts and enter the server IP address in the app.
+                    </p>
 
-            <div class="platform-step">
-                <h4>3. Connect</h4>
-                <p>
-                    Press Connect in GrowHosts.
-                </p>
-            </div>
+                    <code>91.134.85.13</code>
 
-            <div class="platform-step">
-                <h4>4. Launch Growtopia</h4>
-                <p>
-                    Once connected, open Growtopia and tap Play.
-                </p>
-            </div>
+                    <br>
 
-        </div>
+<button type="button"
+                            class="platform-action copy-action"
+                            data-copy="91.134.85.13">
+                        COPY SERVER IP
+                    </button>
 
-    </div>
+                </div>
 
-    <!-- WINDOWS -->
+                <div class="platform-step">
 
-    <div class="platform-panel" id="platform-windows">
+                    <h4>3. Connect</h4>
 
-        <h3>WINDOWS — HOW TO PLAY</h3>
-        <p class="platform-subtitle">
-            Complete the certificate installation and hosts setup.
-        </p>
+<p>
+                        Press Connect in GrowHosts.
+                    </p>
 
-        <div class="platform-tabs">
-            <button class="platform-tab active"
-                    data-tab-group="windows"
-                    data-tab="certificate">
-                CERTIFICATE
-            </button>
+                </div>
 
-            <button class="platform-tab"
-                    data-tab-group="windows"
-                    data-tab="hosts">
-                HOSTS SETUP
-            </button>
-        </div>
+                <div class="platform-step">
 
-        <div class="platform-tab-content active"
-             data-tab-content="windows-certificate">
+                    <h4>4. Launch Growtopia</h4>
 
-            <div class="certificate-warning">
-                <strong>Certificate Required — Growtopia v5.59+</strong>
-                Newer Growtopia versions require the GTPS Cloud certificate
-                to be trusted before connecting on this platform.
-                <br><br>
-                <b>Security notice:</b> Only install the certificate downloaded
-                directly from GTPS Cloud. Never install a certificate sent
-                to you by another player or an unknown website.
-            </div>
+<p>
+                        Once connected, open Growtopia and tap Play.
+                    </p>
 
-            <div class="platform-step">
-                <h4>1. Download the Certificate</h4>
-                <p>
-                    Download the GTPS Cloud root certificate using the button below.
-                </p>
-                <a class="platform-action"
-                   href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD CERTIFICATE
-                </a>
-            </div>
+                </div>
 
-            <div class="platform-step">
-                <h4>2. Install Certificate</h4>
-                <p>
-                    Double-click the downloaded certificate →
-                    Install Certificate → select Local Machine.
-                </p>
-            </div>
-
-            <div class="platform-step">
-                <h4>3. Choose Trusted Root Store</h4>
-                <p>
-                    Select Place all certificates in the following store →
-                    Browse → Trusted Root Certification Authorities → Finish.
-                </p>
-            </div>
-
-            <div class="platform-step">
-                <h4>4. Continue Setup</h4>
-                <p>
-                    Continue with the Windows hosts file setup in the next tab.
-                </p>
             </div>
 
         </div>
 
-        <div class="platform-tab-content"
-             data-tab-content="windows-hosts">
+        <!-- WINDOWS -->
 
-            <div class="platform-step">
-                <h4>1. Run Notepad as Administrator</h4>
-                <p>
-                    Right-click Notepad and choose Run as Administrator.
-                </p>
-            </div>
+        <div class="platform-panel" id="platform-windows">
 
-            <div class="platform-step">
-                <h4>2. Open hosts file</h4>
-                <p>
-                    Go to File → Open and navigate to:
-                </p>
-                <code>C:\Windows\System32\drivers\etc\hosts</code>
-            </div>
+            <h3>WINDOWS — HOW TO PLAY</h3>
 
-            <div class="platform-step">
-                <h4>3. Add entries</h4>
-                <p>
-                    Click Copy Hosts, paste the entries at the bottom
-                    of the file, then Save (Ctrl + S).
-                </p>
-
-                <button class="platform-action copy-action"
-                        data-copy="91.134.85.13 growtopia1.com&#10;91.134.85.13 growtopia2.com&#10;91.134.85.13 www.growtopia1.com&#10;91.134.85.13 www.growtopia2.com">
-                    COPY HOSTS
-                </button>
-            </div>
-
-            <div class="platform-step">
-                <h4>4. Launch Growtopia</h4>
-                <p>
-                    Open Growtopia and click Play.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- macOS -->
-
-    <div class="platform-panel" id="platform-macos">
-
-        <h3>macOS — HOW TO PLAY</h3>
-        <p class="platform-subtitle">
-            Complete the certificate installation and hosts setup.
-        </p>
-
-        <div class="platform-tabs">
-            <button class="platform-tab active"
-                    data-tab-group="macos"
-                    data-tab="certificate">
-                CERTIFICATE
-            </button>
-
-            <button class="platform-tab"
-                    data-tab-group="macos"
-                    data-tab="hosts">
-                HOSTS SETUP
-            </button>
-        </div>
-
-        <div class="platform-tab-content active"
-             data-tab-content="macos-certificate">
-
-            <div class="certificate-warning">
-                <strong>Certificate Required — Growtopia v5.59+</strong>
-                Newer Growtopia versions require the GTPS Cloud certificate
-                to be trusted before connecting on this platform.
-                <br><br>
-                <b>Security notice:</b> Only install the certificate downloaded
-                directly from GTPS Cloud. Never install a certificate sent
-                to you by another player or an unknown website.
-            </div>
-
-            <div class="platform-step">
-                <h4>1. Download the Certificate</h4>
-                <p>
-                    Download the GTPS Cloud root certificate.
-                </p>
-                <a class="platform-action"
-                   href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD CERTIFICATE
-                </a>
-            </div>
-
-            <div class="platform-step">
-                <h4>2. Add it to Keychain</h4>
-                <p>
-                    Open the certificate with Keychain Access and
-                    add it to the System keychain.
-                </p>
-            </div>
-
-            <div class="platform-step">
-                <h4>3. Enable Trust</h4>
-                <p>
-                    Open the GTPS Root CA certificate → expand Trust →
-                    set When using this certificate to Always Trust.
-                </p>
-            </div>
-
-            <div class="platform-step">
-                <h4>4. Continue Setup</h4>
-                <p>
-                    Continue with the hosts setup in the next tab.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="platform-tab-content"
-             data-tab-content="macos-hosts">
-
-            <div class="platform-step">
-                <h4>1. Open Terminal</h4>
-                <p>
-                    Open Terminal using Spotlight.
-                </p>
-            </div>
-
-            <div class="platform-step">
-                <h4>2. Edit hosts file</h4>
-                <p>Run this command:</p>
-                <code>sudo nano /etc/hosts</code>
-            </div>
-
-            <div class="platform-step">
-                <h4>3. Add entries</h4>
-                <p>
-                    Click Copy Hosts, paste the entries at the bottom
-                    of the file, then save with Ctrl + X, followed by Y and Enter.
-                </p>
-
-                <button class="platform-action copy-action"
-                        data-copy="91.134.85.13 growtopia1.com&#10;91.134.85.13 growtopia2.com&#10;91.134.85.13 www.growtopia1.com&#10;91.134.85.13 www.growtopia2.com">
-                    COPY HOSTS
-                </button>
-            </div>
-
-            <div class="platform-step">
-                <h4>4. Launch Growtopia</h4>
-                <p>
-                    Open Growtopia and click Play.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- DOWNLOAD APK - SEPARATE MAIN TAB -->
-
-    <div class="platform-panel" id="platform-apk">
-
-        <h3>GROWTOPIA APK DOWNLOAD</h3>
-
-        <p class="platform-subtitle">
-            Download GrowtopiaFixed.apk for Android.
-        </p>
-
-        <div class="platform-step">
-            <h4>GrowtopiaFixed.apk</h4>
-
-            <p>
-                Download the GrowRush-compatible Growtopia APK
-                using the button below.
+<p class="platform-subtitle">
+                Complete the certificate installation and hosts setup.
             </p>
 
-            <a class="platform-action"
-               href="https://www.mediafire.com/file/wglv6eeqzfnvdk6/GrowtopiaFixed.apk/file"
-               target="_blank"
-               rel="noopener">
-                DOWNLOAD GROWTOPIA APK
-            </a>
+            <div class="platform-tabs">
+
+<button type="button"
+                        class="platform-tab active"
+                        data-tab-group="windows"
+                        data-tab="certificate">
+                    CERTIFICATE
+                </button>
+
+<button type="button"
+                        class="platform-tab"
+                        data-tab-group="windows"
+                        data-tab="hosts">
+                    HOSTS SETUP
+                </button>
+
+            </div>
+
+            <!-- WINDOWS CERTIFICATE -->
+
+<div class="platform-tab-content active"
+                 data-tab-content="windows-certificate">
+
+                <div class="certificate-warning">
+
+                    <strong>Certificate Required — Growtopia v5.59+</strong>
+
+Newer Growtopia versions require the GTPS Cloud certificate
+                    to be trusted before connecting on this platform.
+
+                    <br><br>
+
+<b>Security notice:</b>
+                    Only install the certificate downloaded directly from
+                    GTPS Cloud. Never install a certificate sent to you by
+                    another player or an unknown website.
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>1. Download the Certificate</h4>
+
+<p>
+                        Download the GTPS Cloud root certificate using the button below.
+                    </p>
+
+<a class="platform-action"
+   href="https://dash.gtps.cloud/gtps-root-ca.crt"
+   target="_blank"
+   rel="noopener">
+DOWNLOAD CERTIFICATE
+</a>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>2. Install Certificate</h4>
+
+<p>
+                        Double-click the downloaded certificate →
+                        Install Certificate → select Local Machine.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>3. Choose Trusted Root Store</h4>
+
+<p>
+                        Select Place all certificates in the following store →
+                        Browse → Trusted Root Certification Authorities → Finish.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>4. Continue Setup</h4>
+
+<p>
+                        Continue with the Windows hosts file setup in the next tab.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- WINDOWS HOSTS -->
+
+<div class="platform-tab-content"
+                 data-tab-content="windows-hosts">
+
+                <div class="platform-step">
+
+                    <h4>1. Run Notepad as Administrator</h4>
+
+<p>
+                        Right-click Notepad and choose Run as Administrator.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>2. Open hosts file</h4>
+
+<p>
+                        Go to File → Open and navigate to:
+                    </p>
+
+                    <code>C:\Windows\System32\drivers\etc\hosts</code>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>3. Add entries</h4>
+
+<p>
+                        Click Copy Hosts, paste the entries at the bottom
+                        of the file, then Save (Ctrl + S).
+                    </p>
+
+<button type="button"
+                            class="platform-action copy-action"
+                            data-copy="91.134.85.13 growtopia1.com
+91.134.85.13 growtopia2.com
+91.134.85.13 www.growtopia1.com
+91.134.85.13 www.growtopia2.com">
+                        COPY HOSTS
+                    </button>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>4. Launch Growtopia</h4>
+
+<p>
+                        Open Growtopia and click Play.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- macOS -->
+
+        <div class="platform-panel" id="platform-macos">
+
+            <h3>macOS — HOW TO PLAY</h3>
+
+<p class="platform-subtitle">
+                Complete the certificate installation and hosts setup.
+            </p>
+
+            <div class="platform-tabs">
+
+<button type="button"
+                        class="platform-tab active"
+                        data-tab-group="macos"
+                        data-tab="certificate">
+                    CERTIFICATE
+                </button>
+
+<button type="button"
+                        class="platform-tab"
+                        data-tab-group="macos"
+                        data-tab="hosts">
+                    HOSTS SETUP
+                </button>
+
+            </div>
+
+            <!-- macOS CERTIFICATE -->
+
+<div class="platform-tab-content active"
+                 data-tab-content="macos-certificate">
+
+                <div class="certificate-warning">
+
+                    <strong>Certificate Required — Growtopia v5.59+</strong>
+
+Newer Growtopia versions require the GTPS Cloud certificate
+                    to be trusted before connecting on this platform.
+
+                    <br><br>
+
+<b>Security notice:</b>
+                    Only install the certificate downloaded directly from
+                    GTPS Cloud. Never install a certificate sent to you by
+                    another player or an unknown website.
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>1. Download the Certificate</h4>
+
+<p>
+                        Download the GTPS Cloud root certificate.
+                    </p>
+
+<a class="platform-action"
+   href="https://dash.gtps.cloud/gtps-root-ca.crt"
+   target="_blank"
+   rel="noopener">
+DOWNLOAD CERTIFICATE
+</a>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>2. Add it to Keychain</h4>
+
+<p>
+                        Open the certificate with Keychain Access and
+                        add it to the System keychain.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>3. Enable Trust</h4>
+
+<p>
+                        Open the GTPS Root CA certificate → expand Trust →
+                        set When using this certificate to Always Trust.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>4. Continue Setup</h4>
+
+<p>
+                        Continue with the hosts setup in the next tab.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- macOS HOSTS -->
+
+<div class="platform-tab-content"
+                 data-tab-content="macos-hosts">
+
+                <div class="platform-step">
+
+                    <h4>1. Open Terminal</h4>
+
+<p>
+                        Open Terminal using Spotlight.
+                    </p>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>2. Edit hosts file</h4>
+
+                    <p>Run this command:</p>
+
+                    <code>sudo nano /etc/hosts</code>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>3. Add entries</h4>
+
+<p>
+                        Click Copy Hosts, paste the entries at the bottom
+                        of the file, then save with Ctrl + X, followed by Y and Enter.
+                    </p>
+
+<button type="button"
+                            class="platform-action copy-action"
+                            data-copy="91.134.85.13 growtopia1.com
+91.134.85.13 growtopia2.com
+91.134.85.13 www.growtopia1.com
+91.134.85.13 www.growtopia2.com">
+                        COPY HOSTS
+                    </button>
+
+                </div>
+
+                <div class="platform-step">
+
+                    <h4>4. Launch Growtopia</h4>
+
+<p>
+                        Open Growtopia and click Play.
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
@@ -855,17 +1214,22 @@
 <!-- REPORT -->
 
 <section class="section report-section" id="report">
-    <p class="section-tag">NEED HELP?</p>
+
+<p class="section-tag">NEED HELP?</p>
     <h2>SUBMIT A REPORT</h2>
 
-    <p class="section-description">
+<p class="section-description">
         Found a problem? Send us a report.
     </p>
 
     <form id="report-form">
-        <input type="text" id="username" placeholder="Your username" required>
 
-        <select id="category" required>
+<input type="text"
+               id="username"
+               placeholder="Your username"
+               required>
+
+<select id="category" required>
             <option value="">Select category</option>
             <option value="Bug">Bug</option>
             <option value="Player">Player</option>
@@ -873,12 +1237,18 @@
             <option value="Other">Other</option>
         </select>
 
-        <textarea id="message" placeholder="Describe your problem..." required></textarea>
+<textarea id="message"
+                  placeholder="Describe your problem..."
+                  required></textarea>
 
-        <button type="submit" class="btn primary">SEND REPORT</button>
+<button type="submit" class="btn primary">
+            SEND REPORT
+        </button>
 
         <p id="report-result"></p>
+
     </form>
+
 </section>
 
 <!-- FOOTER -->
@@ -888,45 +1258,93 @@
     <p>© 2026 GrowRush. All rights reserved.</p>
 </footer>
 
+<!-- EXISTING APP JS -->
+
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 
 <script>
-    // MAIN PLATFORM SELECTOR
-    document.querySelectorAll(".platform-btn").forEach(button => {
+    /* ==========================
+       MAIN DOWNLOAD TABS
+    ========================== */
+
+    document.querySelectorAll(".download-main-tab").forEach(button => {
+
         button.addEventListener("click", function() {
+
+            const selectedTab = this.dataset.mainTab;
+
+document.querySelectorAll(".download-main-tab").forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+document.querySelectorAll(".download-main-content").forEach(content => {
+                content.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+const selectedContent = document.querySelector(
+                '[data-main-content="' + selectedTab + '"]'
+            );
+
+if (selectedContent) {
+                selectedContent.classList.add("active");
+            }
+
+        });
+
+    });
+
+/* ==========================
+       PLATFORM SELECTOR
+    ========================== */
+
+    document.querySelectorAll(".platform-btn").forEach(button => {
+
+        button.addEventListener("click", function() {
+
             const platform = this.dataset.platform;
 
-            document.querySelectorAll(".platform-btn").forEach(btn => {
+document.querySelectorAll(".platform-btn").forEach(btn => {
                 btn.classList.remove("active");
             });
 
-            document.querySelectorAll(".platform-panel").forEach(panel => {
+document.querySelectorAll(".platform-panel").forEach(panel => {
                 panel.classList.remove("active");
             });
 
             this.classList.add("active");
 
-            const selectedPanel = document.getElementById("platform-" + platform);
+const selectedPanel = document.getElementById(
+                "platform-" + platform
+            );
 
-            if (selectedPanel) {
+if (selectedPanel) {
                 selectedPanel.classList.add("active");
             }
+
         });
+
     });
 
-    // NESTED PLATFORM TABS
+/* ==========================
+       NESTED PLATFORM TABS
+    ========================== */
+
     document.querySelectorAll(".platform-tab").forEach(button => {
+
         button.addEventListener("click", function() {
-            const group = this.dataset.tabGroup;
+
+const group = this.dataset.tabGroup;
             const tab = this.dataset.tab;
 
-            document.querySelectorAll(
+document.querySelectorAll(
                 '.platform-tab[data-tab-group="' + group + '"]'
             ).forEach(btn => {
                 btn.classList.remove("active");
             });
 
-            document.querySelectorAll(
+document.querySelectorAll(
                 '[data-tab-content^="' + group + '-"]'
             ).forEach(content => {
                 content.classList.remove("active");
@@ -934,32 +1352,44 @@
 
             this.classList.add("active");
 
-            const selectedContent = document.querySelector(
+const selectedContent = document.querySelector(
                 '[data-tab-content="' + group + '-' + tab + '"]'
             );
 
-            if (selectedContent) {
+if (selectedContent) {
                 selectedContent.classList.add("active");
             }
+
         });
+
     });
 
-    // COPY BUTTONS
+/* ==========================
+       COPY BUTTONS
+    ========================== */
+
     document.querySelectorAll(".copy-action").forEach(button => {
+
         button.addEventListener("click", async function() {
-            const text = this.dataset.copy;
+
+const text = this.dataset.copy;
             const originalText = this.textContent;
 
             try {
-                await navigator.clipboard.writeText(text);
+
+await navigator.clipboard.writeText(text);
                 this.textContent = "COPIED!";
+
             } catch (error) {
+
                 const temporary = document.createElement("textarea");
-                temporary.value = text;
+
+temporary.value = text;
                 document.body.appendChild(temporary);
+
                 temporary.select();
 
-                try {
+try {
                     document.execCommand("copy");
                     this.textContent = "COPIED!";
                 } catch (copyError) {
@@ -967,24 +1397,71 @@
                 }
 
                 temporary.remove();
+
             }
 
-            setTimeout(() => {
+setTimeout(() => {
                 this.textContent = originalText;
             }, 1800);
+
         });
+
     });
 
-    // KEEP SERVER STATUS SYNCHRONIZED
+/* ==========================
+       SERVER STATUS SYNCHRONIZATION
+    ========================== */
+
     setInterval(() => {
-        const status = document.getElementById("server-status");
+
+const status = document.getElementById("server-status");
         const copy = document.getElementById("server-status-copy");
 
-        if (status && copy) {
+if (status && copy) {
             copy.textContent = status.textContent;
         }
+
     }, 1000);
+
 </script>
 
 </body>
 </html>
+</CodeBlock>
+Hasil susunan tab
+<box border radius="lg" padding={3} gap={3}>
+  **Navbar Android**
+  <row gap={2} wrap="wrap">
+    {#each ["Dashboard","Community","Players","Download","Report"] as item}
+      <box background="surface-secondary" radius="md" padding={{x:3,y:2}}>
+        <text size="xs" weight="semibold">{item}</text>
+      </box>
+    {/each}
+  </row>
+  <divider color="subtle"/>
+  **Menu Download**
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box background="rgba(0,217,255,0.12)" border={{size:1,color:"#00d9ff"}} radius="md" padding={3}>
+        <text color="#00d9ff" weight="bold" textAlign="center">DOWNLOAD</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="surface-secondary" radius="md" padding={3}>
+        <text weight="bold" textAlign="center">HOW TO PLAY</text>
+      </box>
+    </grid-item>
+  </grid>
+  <text color="secondary" size="xs">DOWNLOAD berisi APK. HOW TO PLAY berisi panduan platform.</text>
+  <divider color="subtle"/>
+  **Platform di HOW TO PLAY**
+  <grid columns={2} gap={2}>
+    {#each ["ANDROID","iOS","WINDOWS","macOS"] as item}
+      <grid-item>
+        <box background="surface-secondary" radius="md" padding={3}>
+          <text weight="semibold" textAlign="center">{item}</text>
+        </box>
+      </grid-item>
+    {/each}
+  </grid>
+</box>
