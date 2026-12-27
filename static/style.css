@@ -731,3 +731,76 @@ footer a {
 footer a:hover {
     color: #00d9ff !important;
 }
+
+/* =================================
+   GROWRUSH - TEXT VISIBILITY FIX 2
+================================= */
+
+/* Tulisan umum */
+body {
+    color: #d5e5f5;
+}
+
+p,
+span,
+label,
+small,
+li {
+    color: #c5d8eb;
+}
+
+/* Judul */
+h1, h2, h3, h4, h5, h6 {
+    color: #eaf6ff;
+}
+
+/* Menu navigasi */
+.navbar nav a {
+    color: #d5e5f5;
+}
+
+/* Kartu */
+.feature-card,
+.stat-card,
+.player-card,
+.live-server-card {
+    color: #d5e5f5;
+}
+
+.feature-card p,
+.stat-card p,
+.player-card p {
+    color: #c5d8eb;
+}
+
+/* Form */
+input,
+textarea,
+select {
+    color: #ffffff !important;
+    background-color: #101f3a !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9bb4ce !important;
+}
+
+/* Link */
+a {
+    color: #00d9ff;
+}
+
+/* Footer */
+footer p,
+footer span,
+footer a {
+    color: #c5d8eb;
+}
+
+/* Warna aksen */
+.section-tag,
+.tagline,
+.feature-card h3 {
+    color: #00d9ff;
+}
