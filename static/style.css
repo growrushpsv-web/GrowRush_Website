@@ -699,4 +699,35 @@ footer .logo {
 .btn.secondary {
     color: #eaf6ff;
 }
-```
+
+/* FIX BACKGROUND PUTIH DI BAGIAN BAWAH */
+
+html,
+body {
+    background: #070d1b !important;
+}
+
+footer,
+.footer,
+.footer-section,
+.download-section,
+.report-section {
+    background-color: #070d1b !important;
+    color: #d5e5f5;
+}
+
+footer * {
+    color: inherit;
+}
+
+footer .logo {
+    color: #00d9ff !important;
+}
+
+footer a {
+    color: #b9cde3 !important;
+}
+
+footer a:hover {
+    color: #00d9ff !important;
+}
