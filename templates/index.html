@@ -9,16 +9,22 @@
 
 <style>
 /* ==============================
-   NAVBAR
+   STICKY NAVBAR
 ============================== */
 
 .navbar {
-    position: relative;
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    z-index: 1000;
+    padding: 14px 20px;
+    background: #070d1b !important;
+    border-bottom: 1px solid rgba(0,217,255,.25);
+    box-shadow: 0 5px 20px rgba(0,0,0,.35);
 }
 
 .nav-left {
@@ -51,8 +57,8 @@
 .nav-menu {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
+    top: calc(100% + 5px);
+    left: 14px;
     min-width: 210px;
     padding: 9px;
     flex-direction: column;
@@ -61,7 +67,7 @@
     border: 1px solid rgba(0,217,255,.4);
     border-radius: 12px;
     box-shadow: 0 12px 30px rgba(0,0,0,.45);
-    z-index: 9999;
+    z-index: 99999;
 }
 
 .nav-menu.show {
@@ -78,30 +84,34 @@
     transition: .2s;
 }
 
-.nav-menu a:hover {
+.nav-menu a:hover,
+.nav-menu a.active {
     color: #00d9ff;
     background: rgba(0,217,255,.12);
 }
 
-@media(max-width: 768px) {
-    .navbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        padding: 14px;
-    }
+/* ==============================
+   PAGE TABS
+============================== */
 
-    .nav-left {
-        gap: 12px;
-    }
+.page-section {
+    display: none !important;
+    min-height: 75vh;
+}
 
-    .navbar .logo {
-        font-size: 20px;
-    }
+.page-section.active {
+    display: block !important;
+    animation: pageFade .3s ease;
+}
 
-    .nav-menu {
-        left: 14px;
-        top: calc(100% + 5px);
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -148,7 +158,7 @@
 
 .download-main-content.active {
     display: block;
-    animation: panelFade .3s ease;
+    animation: pageFade .3s ease;
 }
 
 /* PLATFORM SELECTOR */
@@ -197,18 +207,7 @@
 
 .platform-panel.active {
     display: block;
-    animation: panelFade .3s ease;
-}
-
-@keyframes panelFade {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    animation: pageFade .3s ease;
 }
 
 .platform-panel h3 {
@@ -246,6 +245,8 @@
     margin-top: 8px;
     word-break: break-word;
 }
+
+/* ACTION BUTTONS */
 
 .platform-action {
     display: inline-block;
@@ -385,6 +386,18 @@ footer p {
 }
 
 @media(max-width: 650px) {
+    .navbar {
+        padding: 12px 14px;
+    }
+
+    .nav-left {
+        gap: 12px;
+    }
+
+    .navbar .logo {
+        font-size: 20px;
+    }
+
     .download-main-tabs {
         gap: 8px;
     }
@@ -417,7 +430,9 @@ footer p {
 
 <body>
 
-<!-- NAVBAR -->
+<!-- ==============================
+     STICKY NAVBAR
+============================== -->
 
 <header class="navbar">
 
@@ -432,127 +447,144 @@ footer p {
     </div>
 
     <nav id="nav-menu" class="nav-menu">
-        <a href="#dashboard">Dashboard</a>
-        <a href="#community">Community</a>
-        <a href="#players">Players</a>
-        <a href="#download">Download</a>
-        <a href="#report">Report</a>
+
+        <a href="#" data-page="dashboard" class="active">Dashboard</a>
+        <a href="#" data-page="community">Community</a>
+        <a href="#" data-page="players">Players</a>
+        <a href="#" data-page="download">Download</a>
+        <a href="#" data-page="report">Report</a>
+
     </nav>
 
 </header>
 
-<!-- HERO -->
+<!-- ==============================
+     DASHBOARD PAGE
+============================== -->
 
-<section class="hero" id="dashboard">
+<div id="page-dashboard" class="page-section active">
 
-    <div class="hero-content">
+    <!-- HERO -->
 
-        <p class="tagline">WELCOME TO THE WORLD</p>
+    <section class="hero" id="dashboard">
 
-        <h1>EXPLORE THE<br><span>UNKNOWN</span></h1>
+        <div class="hero-content">
 
-        <p class="hero-description">
-            Enter a new adventure. Discover worlds, meet players,
-            and become part of the GrowRush community.
+            <p class="tagline">WELCOME TO THE WORLD</p>
+
+            <h1>EXPLORE THE<br><span>UNKNOWN</span></h1>
+
+            <p class="hero-description">
+                Enter a new adventure. Discover worlds, meet players,
+                and become part of the GrowRush community.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn primary" data-goto="download">
+                    GET STARTED
+                </a>
+
+                <a href="#" class="btn secondary" data-goto="community">
+                    COMMUNITY
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WEBSITE STATS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2 id="player-count">0</h2>
+            <p>REGISTERED PLAYERS</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="report-count">0</h2>
+            <p>REPORTS RECEIVED</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>ONLINE</h2>
+            <p>WEBSITE STATUS</p>
+        </div>
+
+    </section>
+
+    <!-- LIVE SERVER -->
+
+    <section class="section live-section" id="live-server">
+
+        <p class="section-tag">REAL TIME CONNECTION</p>
+        <h2>GROWRUSH LIVE SERVER</h2>
+
+        <p class="section-description">
+            Watch the current status of our game server.
         </p>
 
-        <div class="hero-buttons">
-            <a href="#download" class="btn primary">GET STARTED</a>
-            <a href="#community" class="btn secondary">COMMUNITY</a>
-        </div>
+        <div class="live-server-card">
 
-    </div>
-
-</section>
-
-<!-- WEBSITE STATS -->
-
-<section class="stats">
-
-    <div class="stat-card">
-        <h2 id="player-count">0</h2>
-        <p>REGISTERED PLAYERS</p>
-    </div>
-
-    <div class="stat-card">
-        <h2 id="report-count">0</h2>
-        <p>REPORTS RECEIVED</p>
-    </div>
-
-    <div class="stat-card">
-        <h2>ONLINE</h2>
-        <p>WEBSITE STATUS</p>
-    </div>
-
-</section>
-
-<!-- LIVE SERVER -->
-
-<section class="section live-section" id="live-server">
-
-    <p class="section-tag">REAL TIME CONNECTION</p>
-    <h2>GROWRUSH LIVE SERVER</h2>
-
-    <p class="section-description">
-        Watch the current status of our game server.
-    </p>
-
-    <div class="live-server-card">
-
-        <div class="live-server-header">
-
-            <div>
-                <h3>GROWRUSH STATUS</h3>
-                <p>GTPS CLOUD</p>
-            </div>
-
-            <span id="server-status" class="server-offline">
-                Connecting...
-            </span>
-
-        </div>
-
-        <div class="live-server-content">
-
-            <div class="live-player-box">
-                <span class="live-dot"></span>
-                <h2 id="server-player-count">0</h2>
-                <p>PLAYERS ONLINE</p>
-            </div>
-
-            <div class="live-info">
+            <div class="live-server-header">
 
                 <div>
-                    <span>SERVER STATUS</span>
-                    <strong id="server-status-copy">Checking...</strong>
+                    <h3>GROWRUSH STATUS</h3>
+                    <p>GTPS CLOUD</p>
                 </div>
 
-                <div>
-                    <span>LAST UPDATE</span>
-                    <strong id="server-updated">Waiting for data...</strong>
+                <span id="server-status" class="server-offline">
+                    Connecting...
+                </span>
+
+            </div>
+
+            <div class="live-server-content">
+
+                <div class="live-player-box">
+                    <span class="live-dot"></span>
+                    <h2 id="server-player-count">0</h2>
+                    <p>PLAYERS ONLINE</p>
                 </div>
 
-                <div>
-                    <span>CONNECTION</span>
-                    <strong>GrowRush API</strong>
+                <div class="live-info">
+
+                    <div>
+                        <span>SERVER STATUS</span>
+                        <strong id="server-status-copy">Checking...</strong>
+                    </div>
+
+                    <div>
+                        <span>LAST UPDATE</span>
+                        <strong id="server-updated">Waiting for data...</strong>
+                    </div>
+
+                    <div>
+                        <span>CONNECTION</span>
+                        <strong>GrowRush API</strong>
+                    </div>
+
                 </div>
 
             </div>
 
+            <div class="live-server-footer">
+                <span>LIVE SERVER MONITOR</span>
+                <span>Auto refresh: 5 seconds</span>
+            </div>
+
         </div>
 
-        <div class="live-server-footer">
-            <span>LIVE SERVER MONITOR</span>
-            <span>Auto refresh: 5 seconds</span>
-        </div>
+    </section>
 
-    </div>
+</div>
 
-</section>
+<!-- ==============================
+     COMMUNITY PAGE
+============================== -->
 
-<!-- COMMUNITY -->
-
-<section class="section" id="community">
+<section class="section page-section" id="page-community">
 
     <p class="section-tag">BE PART OF US</p>
     <h2>OUR COMMUNITY</h2>
@@ -564,24 +596,42 @@ footer p {
     <div class="feature-grid">
 
         <div class="feature-card">
+
             <h3>Discord</h3>
-            <p>Meet the community and chat with other players.</p>
-            <a href="#" class="text-link">JOIN COMMUNITY →</a>
+
+            <p>
+                Meet the community and chat with other players.
+            </p>
+
+            <a href="#" class="text-link">
+                JOIN COMMUNITY →
+            </a>
+
         </div>
 
         <div class="feature-card">
+
             <h3>Updates</h3>
-            <p>Stay informed about the latest announcements.</p>
-            <a href="#" class="text-link">COMING SOON →</a>
+
+            <p>
+                Stay informed about the latest announcements.
+            </p>
+
+            <a href="#" class="text-link">
+                COMING SOON →
+            </a>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- PLAYERS -->
+<!-- ==============================
+     PLAYERS PAGE
+============================== -->
 
-<section class="section players-section" id="players">
+<section class="section players-section page-section" id="page-players">
 
     <p class="section-tag">THE ADVENTURERS</p>
     <h2>PLAYERS</h2>
@@ -596,9 +646,11 @@ footer p {
 
 </section>
 
-<!-- DOWNLOAD & HOW TO PLAY -->
+<!-- ==============================
+     DOWNLOAD PAGE
+============================== -->
 
-<section class="section download-section" id="download">
+<section class="section download-section page-section" id="page-download">
 
     <p class="section-tag">START YOUR JOURNEY</p>
     <h2>DOWNLOAD & HOW TO PLAY</h2>
@@ -706,7 +758,9 @@ footer p {
             </p>
 
             <div class="platform-step">
+
                 <h4>1. Install PowerTunnel</h4>
+
                 <p>
                     Download from the official releases and install the APK.
                 </p>
@@ -717,17 +771,23 @@ footer p {
                    rel="noopener">
                     DOWNLOAD POWERTUNNEL
                 </a>
+
             </div>
 
             <div class="platform-step">
+
                 <h4>2. Configure Host Settings</h4>
+
                 <p>
                     Open PowerTunnel → ☰ → Host Settings → Host list URL.
                 </p>
+
             </div>
 
             <div class="platform-step">
+
                 <h4>3. Paste URL</h4>
+
                 <p>
                     Click Copy URL and paste it into PowerTunnel.
                 </p>
@@ -737,20 +797,27 @@ footer p {
                         data-copy="https://dash.gtps.cloud/android/355">
                     COPY HOST URL
                 </button>
+
             </div>
 
             <div class="platform-step">
+
                 <h4>4. Start</h4>
+
                 <p>
                     Set Update period to On start, then press Start.
                 </p>
+
             </div>
 
             <div class="platform-step">
+
                 <h4>5. Launch Growtopia</h4>
+
                 <p>
                     Open the installed Growtopia.apk and click Play.
                 </p>
+
             </div>
 
             <div class="platform-note">
@@ -796,6 +863,7 @@ footer p {
                  data-tab-content="ios-certificate">
 
                 <div class="certificate-warning">
+
                     <strong>Certificate Required — Growtopia v5.59+</strong>
 
                     Newer Growtopia versions require the GTPS Cloud certificate
@@ -807,10 +875,13 @@ footer p {
                     Only install the certificate downloaded directly from
                     GTPS Cloud. Never install a certificate sent to you by
                     another player or an unknown website.
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>1. Download the Certificate</h4>
+
                     <p>
                         Open the certificate link in Safari.
                         iOS should show that a profile has been downloaded.
@@ -822,18 +893,24 @@ footer p {
                        rel="noopener">
                         DOWNLOAD CERTIFICATE
                     </a>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Install the Profile</h4>
+
                     <p>
                         Open Settings → General → VPN & Device Management.
                         Select the downloaded GTPS Cloud profile → Install.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Enable Full Trust</h4>
+
                     <p>
                         Open Settings → General → About →
                         Certificate Trust Settings.
@@ -841,14 +918,18 @@ footer p {
                         Enable Full Trust for GTPS Root CA.
                         Installing the profile alone is not enough.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Continue Setup</h4>
+
                     <p>
                         Once Full Trust is enabled, continue with the
                         GrowHosts setup in the next tab.
                     </p>
+
                 </div>
 
             </div>
@@ -859,7 +940,9 @@ footer p {
                  data-tab-content="ios-setup">
 
                 <div class="platform-step">
+
                     <h4>1. Install GrowHosts</h4>
+
                     <p>
                         Install GrowHosts on your iPhone using the TestFlight link below.
                     </p>
@@ -870,15 +953,19 @@ footer p {
                        rel="noopener">
                         INSTALL GROWHOSTS
                     </a>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Enter the Server IP</h4>
+
                     <p>
                         Open GrowHosts and enter the server IP address in the app.
                     </p>
 
                     <code>91.134.85.13</code>
+
                     <br>
 
                     <button type="button"
@@ -886,18 +973,27 @@ footer p {
                             data-copy="91.134.85.13">
                         COPY SERVER IP
                     </button>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Connect</h4>
-                    <p>Press Connect in GrowHosts.</p>
+
+                    <p>
+                        Press Connect in GrowHosts.
+                    </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Launch Growtopia</h4>
+
                     <p>
                         Once connected, open Growtopia and tap Play.
                     </p>
+
                 </div>
 
             </div>
@@ -938,6 +1034,7 @@ footer p {
                  data-tab-content="windows-certificate">
 
                 <div class="certificate-warning">
+
                     <strong>Certificate Required — Growtopia v5.59+</strong>
 
                     Newer Growtopia versions require the GTPS Cloud certificate
@@ -949,10 +1046,13 @@ footer p {
                     Only install the certificate downloaded directly from
                     GTPS Cloud. Never install a certificate sent to you by
                     another player or an unknown website.
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>1. Download the Certificate</h4>
+
                     <p>
                         Download the GTPS Cloud root certificate using the button below.
                     </p>
@@ -963,29 +1063,39 @@ footer p {
                        rel="noopener">
                         DOWNLOAD CERTIFICATE
                     </a>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Install Certificate</h4>
+
                     <p>
                         Double-click the downloaded certificate →
                         Install Certificate → select Local Machine.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Choose Trusted Root Store</h4>
+
                     <p>
                         Select Place all certificates in the following store →
                         Browse → Trusted Root Certification Authorities → Finish.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Continue Setup</h4>
+
                     <p>
                         Continue with the Windows hosts file setup in the next tab.
                     </p>
+
                 </div>
 
             </div>
@@ -996,23 +1106,31 @@ footer p {
                  data-tab-content="windows-hosts">
 
                 <div class="platform-step">
+
                     <h4>1. Run Notepad as Administrator</h4>
+
                     <p>
                         Right-click Notepad and choose Run as Administrator.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Open hosts file</h4>
+
                     <p>
                         Go to File → Open and navigate to:
                     </p>
 
                     <code>C:\Windows\System32\drivers\etc\hosts</code>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Add entries</h4>
+
                     <p>
                         Click Copy Hosts, paste the entries at the bottom
                         of the file, then Save (Ctrl + S).
@@ -1026,11 +1144,17 @@ footer p {
 91.134.85.13 www.growtopia2.com">
                         COPY HOSTS
                     </button>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Launch Growtopia</h4>
-                    <p>Open Growtopia and click Play.</p>
+
+                    <p>
+                        Open Growtopia and click Play.
+                    </p>
+
                 </div>
 
             </div>
@@ -1071,6 +1195,7 @@ footer p {
                  data-tab-content="macos-certificate">
 
                 <div class="certificate-warning">
+
                     <strong>Certificate Required — Growtopia v5.59+</strong>
 
                     Newer Growtopia versions require the GTPS Cloud certificate
@@ -1082,10 +1207,13 @@ footer p {
                     Only install the certificate downloaded directly from
                     GTPS Cloud. Never install a certificate sent to you by
                     another player or an unknown website.
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>1. Download the Certificate</h4>
+
                     <p>
                         Download the GTPS Cloud root certificate.
                     </p>
@@ -1096,29 +1224,39 @@ footer p {
                        rel="noopener">
                         DOWNLOAD CERTIFICATE
                     </a>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Add it to Keychain</h4>
+
                     <p>
                         Open the certificate with Keychain Access and
                         add it to the System keychain.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Enable Trust</h4>
+
                     <p>
                         Open the GTPS Root CA certificate → expand Trust →
                         set When using this certificate to Always Trust.
                     </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Continue Setup</h4>
+
                     <p>
                         Continue with the hosts setup in the next tab.
                     </p>
+
                 </div>
 
             </div>
@@ -1129,18 +1267,29 @@ footer p {
                  data-tab-content="macos-hosts">
 
                 <div class="platform-step">
+
                     <h4>1. Open Terminal</h4>
-                    <p>Open Terminal using Spotlight.</p>
+
+                    <p>
+                        Open Terminal using Spotlight.
+                    </p>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>2. Edit hosts file</h4>
+
                     <p>Run this command:</p>
+
                     <code>sudo nano /etc/hosts</code>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>3. Add entries</h4>
+
                     <p>
                         Click Copy Hosts, paste the entries at the bottom
                         of the file, then save with Ctrl + X, followed by Y and Enter.
@@ -1154,11 +1303,17 @@ footer p {
 91.134.85.13 www.growtopia2.com">
                         COPY HOSTS
                     </button>
+
                 </div>
 
                 <div class="platform-step">
+
                     <h4>4. Launch Growtopia</h4>
-                    <p>Open Growtopia and click Play.</p>
+
+                    <p>
+                        Open Growtopia and click Play.
+                    </p>
+
                 </div>
 
             </div>
@@ -1169,9 +1324,11 @@ footer p {
 
 </section>
 
-<!-- REPORT -->
+<!-- ==============================
+     REPORT PAGE
+============================== -->
 
-<section class="section report-section" id="report">
+<section class="section report-section page-section" id="page-report">
 
     <p class="section-tag">NEED HELP?</p>
     <h2>SUBMIT A REPORT</h2>
@@ -1209,10 +1366,12 @@ footer p {
 
 </section>
 
-<!-- FOOTER: TANPA LINK NAVIGASI -->
+<!-- ==============================
+     FOOTER
+============================== -->
 
 <footer>
-    <a href="/" class="logo">GROW<span>RUSH</span></a>
+    <a href="#" class="logo" data-goto="dashboard">GROW<span>RUSH</span></a>
     <p>© 2026 GrowRush. All rights reserved.</p>
 </footer>
 
@@ -1222,35 +1381,109 @@ footer p {
 
 <script>
 /* ==========================
-   NAVBAR DROPDOWN
+   NAVBAR & PAGE SWITCHING
 ========================== */
 
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
+const navLinks = document.querySelectorAll("[data-page]");
+const pages = document.querySelectorAll(".page-section");
+
+function showPage(pageName) {
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(
+        "page-" + pageName
+    );
+
+    const selectedLink = document.querySelector(
+        '[data-page="' + pageName + '"]'
+    );
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    if (selectedLink) {
+        selectedLink.classList.add("active");
+    }
+
+    if (navMenu) {
+        navMenu.classList.remove("show");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* NAVIGATION LINKS */
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        showPage(this.dataset.page);
+
+    });
+
+});
+
+/* MENU BUTTON */
+
 if (menuToggle && navMenu) {
 
     menuToggle.addEventListener("click", function(event) {
-        event.stopPropagation();
-        navMenu.classList.toggle("show");
-    });
 
-    navMenu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function() {
-            navMenu.classList.remove("show");
-        });
+        event.stopPropagation();
+
+        navMenu.classList.toggle("show");
+
     });
 
     document.addEventListener("click", function(event) {
+
         if (
             !menuToggle.contains(event.target) &&
             !navMenu.contains(event.target)
         ) {
+
             navMenu.classList.remove("show");
+
         }
+
     });
 
 }
+
+/* HERO AND FOOTER SHORTCUTS */
+
+document.querySelectorAll("[data-goto]").forEach(button => {
+
+    button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        showPage(this.dataset.goto);
+
+    });
+
+});
+
+/* DEFAULT PAGE */
+
+showPage("dashboard");
 
 /* ==========================
    MAIN DOWNLOAD TABS
@@ -1369,6 +1602,7 @@ document.querySelectorAll(".copy-action").forEach(button => {
         try {
 
             await navigator.clipboard.writeText(text);
+
             this.textContent = "COPIED!";
 
         } catch (error) {
@@ -1376,14 +1610,21 @@ document.querySelectorAll(".copy-action").forEach(button => {
             const temporary = document.createElement("textarea");
 
             temporary.value = text;
+
             document.body.appendChild(temporary);
+
             temporary.select();
 
             try {
+
                 document.execCommand("copy");
+
                 this.textContent = "COPIED!";
+
             } catch (copyError) {
+
                 this.textContent = "COPY FAILED";
+
             }
 
             temporary.remove();
@@ -1391,7 +1632,9 @@ document.querySelectorAll(".copy-action").forEach(button => {
         }
 
         setTimeout(() => {
+
             this.textContent = originalText;
+
         }, 1800);
 
     });
@@ -1405,6 +1648,7 @@ document.querySelectorAll(".copy-action").forEach(button => {
 setInterval(() => {
 
     const status = document.getElementById("server-status");
+
     const copy = document.getElementById("server-status-copy");
 
     if (status && copy) {
