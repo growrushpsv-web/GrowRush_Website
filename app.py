@@ -1,14 +1,31 @@
 
 import os
+import hmac
+import secrets
 from datetime import datetime, timezone
+from functools import wraps
 
 import psycopg
 from psycopg.rows import dict_row
-from flask import Flask, render_template, request, jsonify
+from flask import (
+    Flask, render_template, request, jsonify,
+    redirect, url_for, session, abort
+)
 
 app = Flask(__name__)
 
+app.config.update(
+    SECRET_KEY=os.getenv("SECRET_KEY"),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="Lax"
+)
+
 DATABASE_URL = os.getenv("DATABASE_URL")
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+
+_db_initialized = False
 
 
 def get_db():
@@ -23,6 +40,11 @@ def get_db():
 
 
 def init_db():
+    global _db_initialized
+
+    if _db_initialized:
+        return
+
     conn = get_db()
 
     try:
@@ -45,6 +67,7 @@ def init_db():
         """)
 
         conn.commit()
+        _db_initialized = True
     finally:
         conn.close()
 
@@ -52,6 +75,39 @@ def init_db():
 @app.before_request
 def prepare_database():
     init_db()
+
+
+def csrf_token():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return session["csrf_token"]
+
+
+@app.context_processor
+def inject_csrf():
+    return {"csrf_token": csrf_token}
+
+
+def check_csrf():
+    token = request.form.get("csrf_token", "")
+
+    if not hmac.compare_digest(
+        token,
+        session.get("csrf_token", "")
+    ):
+        abort(403)
+
+
+def admin_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if not session.get("is_admin"):
+            return redirect(url_for("admin_login"))
+
+        return func(*args, **kwargs)
+
+    return wrapper
 
 
 @app.route("/")
@@ -120,11 +176,12 @@ def add_player():
         """, (username, datetime.now(timezone.utc)))
 
         conn.commit()
-
         return jsonify({"success": True})
+
     except psycopg.errors.UniqueViolation:
         conn.rollback()
         return jsonify({"error": "Username sudah terdaftar"}), 409
+
     finally:
         conn.close()
 
@@ -158,10 +215,129 @@ def submit_report():
         ))
 
         conn.commit()
-
         return jsonify({"success": True})
+
     finally:
         conn.close()
+
+
+# =========================
+# ADMIN LOGIN
+# =========================
+
+@app.route("/admin", methods=["GET", "POST"])
+def admin_login():
+    if session.get("is_admin"):
+        return redirect(url_for("admin_dashboard"))
+
+    error = None
+
+    if request.method == "POST":
+        check_csrf()
+
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+
+        valid_username = (
+            ADMIN_USERNAME and
+            hmac.compare_digest(username, ADMIN_USERNAME)
+        )
+
+        valid_password = (
+            ADMIN_PASSWORD and
+            hmac.compare_digest(password, ADMIN_PASSWORD)
+        )
+
+        if valid_username and valid_password:
+            session.clear()
+            session["is_admin"] = True
+            session["csrf_token"] = secrets.token_urlsafe(32)
+
+            return redirect(url_for("admin_dashboard"))
+
+        error = "Username atau password salah."
+
+    return render_template("admin.html", error=error)
+
+
+# =========================
+# ADMIN DASHBOARD
+# =========================
+
+@app.route("/admin/dashboard")
+@admin_required
+def admin_dashboard():
+    conn = get_db()
+
+    try:
+        players = conn.execute("""
+            SELECT id, username, created_at
+            FROM players
+            ORDER BY id DESC
+        """).fetchall()
+
+        reports = conn.execute("""
+            SELECT id, username, category, message, created_at
+            FROM reports
+            ORDER BY id DESC
+        """).fetchall()
+
+        return render_template(
+            "admin.html",
+            logged_in=True,
+            players=players,
+            reports=reports,
+            error=None
+        )
+
+    finally:
+        conn.close()
+
+
+@app.route("/admin/delete-player/<int:player_id>", methods=["POST"])
+@admin_required
+def delete_player(player_id):
+    check_csrf()
+
+    conn = get_db()
+
+    try:
+        conn.execute(
+            "DELETE FROM players WHERE id = %s",
+            (player_id,)
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    return redirect(url_for("admin_dashboard"))
+
+
+@app.route("/admin/delete-report/<int:report_id>", methods=["POST"])
+@admin_required
+def delete_report(report_id):
+    check_csrf()
+
+    conn = get_db()
+
+    try:
+        conn.execute(
+            "DELETE FROM reports WHERE id = %s",
+            (report_id,)
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    return redirect(url_for("admin_dashboard"))
+
+
+@app.route("/admin/logout", methods=["POST"])
+@admin_required
+def admin_logout():
+    check_csrf()
+    session.clear()
+    return redirect(url_for("admin_login"))
 
 
 @app.route("/health")
