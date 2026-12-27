@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 <style>
-/* ==============================
-   STICKY NAVBAR
-============================== */
+/* =========================
+   NAVBAR
+========================= */
 
 .navbar {
     position: sticky !important;
@@ -20,8 +20,8 @@
     z-index: 9999;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
+    justify-content: flex-start;
+    padding: 14px 20px 14px 0;
     background: #070d1b !important;
     border-bottom: 1px solid rgba(0,217,255,.25);
     box-shadow: 0 5px 20px rgba(0,0,0,.35);
@@ -31,43 +31,42 @@
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-left: 0;
 }
 
 .menu-toggle {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    margin-left: 0;
     padding: 11px 16px;
     background: #101f3a;
     color: #00d9ff;
     border: 1px solid #00d9ff;
-    border-radius: 9px;
+    border-radius: 0 9px 9px 0;
     font-family: inherit;
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    transition: .25s;
 }
 
 .menu-toggle:hover {
     background: rgba(0,217,255,.15);
-    box-shadow: 0 0 15px rgba(0,217,255,.2);
 }
 
 .nav-menu {
     display: none;
     position: absolute;
     top: calc(100% + 5px);
-    left: 14px;
+    left: 0;
     min-width: 210px;
     padding: 9px;
     flex-direction: column;
     gap: 5px;
     background: #101f3a;
     border: 1px solid rgba(0,217,255,.4);
-    border-radius: 12px;
+    border-radius: 0 12px 12px 0;
     box-shadow: 0 12px 30px rgba(0,0,0,.45);
-    z-index: 99999;
 }
 
 .nav-menu.show {
@@ -79,9 +78,7 @@
     padding: 12px 14px;
     color: #eaf7ff;
     text-decoration: none;
-    white-space: nowrap;
     border-radius: 7px;
-    transition: .2s;
 }
 
 .nav-menu a:hover,
@@ -90,9 +87,9 @@
     background: rgba(0,217,255,.12);
 }
 
-/* ==============================
+/* =========================
    PAGE TABS
-============================== */
+========================= */
 
 .page-section {
     display: none !important;
@@ -115,13 +112,28 @@
     }
 }
 
-/* ==============================
-   DOWNLOAD SECTION
-============================== */
+/* =========================
+   DASHBOARD STATS
+========================= */
 
-.download-section {
-    background: #070d1b;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
 }
+
+.stat-card {
+    min-width: 0;
+}
+
+#server-status {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   DOWNLOAD TABS
+========================= */
 
 .download-main-tabs {
     display: flex;
@@ -149,7 +161,6 @@
     background: rgba(0,217,255,.12);
     border-color: #00d9ff;
     color: #00d9ff;
-    box-shadow: 0 0 18px rgba(0,217,255,.15);
 }
 
 .download-main-content {
@@ -161,7 +172,9 @@
     animation: pageFade .3s ease;
 }
 
-/* PLATFORM SELECTOR */
+/* =========================
+   PLATFORM SELECTOR
+========================= */
 
 .platform-selector {
     display: grid;
@@ -189,10 +202,11 @@
     background: rgba(0,217,255,.12);
     border-color: #00d9ff;
     color: #00d9ff;
-    box-shadow: 0 0 18px rgba(0,217,255,.15);
 }
 
-/* PLATFORM PANELS */
+/* =========================
+   PLATFORM PANELS
+========================= */
 
 .platform-panel {
     display: none;
@@ -246,8 +260,6 @@
     word-break: break-word;
 }
 
-/* ACTION BUTTONS */
-
 .platform-action {
     display: inline-block;
     margin-top: 12px;
@@ -265,11 +277,9 @@
 
 .platform-action:hover {
     background: #008cff;
-    color: white !important;
+    color: #fff !important;
     transform: translateY(-2px);
 }
-
-/* NESTED TABS */
 
 .platform-tabs {
     display: flex;
@@ -303,8 +313,6 @@
     display: block;
 }
 
-/* INFO BOX */
-
 .platform-note {
     margin-top: 20px;
     padding: 13px;
@@ -314,8 +322,6 @@
     line-height: 1.6;
     font-size: 13px;
 }
-
-/* CERTIFICATE WARNING */
 
 .certificate-warning {
     margin: 0 0 22px;
@@ -341,8 +347,6 @@
     margin-bottom: 20px;
 }
 
-/* APK DOWNLOAD */
-
 .apk-download-card {
     max-width: 650px;
     margin: 20px auto;
@@ -362,7 +366,77 @@
     line-height: 1.7;
 }
 
-/* FOOTER */
+/* =========================
+   FAQ
+========================= */
+
+.faq-container {
+    max-width: 800px;
+    margin: 35px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #101f3a;
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    padding: 18px 20px;
+    color: #eaf7ff;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    float: right;
+    color: #00d9ff;
+    font-size: 20px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding: 0 20px 18px;
+    margin: 0;
+    color: #bdcfe3;
+    line-height: 1.7;
+}
+
+.faq-discord {
+    max-width: 800px;
+    margin: 35px auto;
+    padding: 30px 20px;
+    text-align: center;
+    background: #101f3a;
+    border: 1px solid rgba(0,217,255,.3);
+    border-radius: 14px;
+}
+
+.faq-discord h3 {
+    color: #00d9ff;
+}
+
+.faq-discord p {
+    color: #bdcfe3;
+    line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     text-align: center;
@@ -377,9 +451,15 @@ footer p {
     margin: 0;
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .platform-selector {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -387,7 +467,7 @@ footer p {
 
 @media(max-width: 650px) {
     .navbar {
-        padding: 12px 14px;
+        padding: 12px 14px 12px 0;
     }
 
     .nav-left {
@@ -424,15 +504,23 @@ footer p {
     .apk-download-card {
         padding: 18px;
     }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ==============================
-     STICKY NAVBAR
-============================== -->
+<!-- =========================
+     NAVBAR
+========================= -->
 
 <header class="navbar">
 
@@ -450,7 +538,7 @@ footer p {
 
         <a href="#" data-page="dashboard" class="active">Dashboard</a>
         <a href="#" data-page="community">Community</a>
-        <a href="#" data-page="players">Players</a>
+        <a href="#" data-page="faq">FAQ</a>
         <a href="#" data-page="download">Download</a>
         <a href="#" data-page="report">Report</a>
 
@@ -458,13 +546,11 @@ footer p {
 
 </header>
 
-<!-- ==============================
-     DASHBOARD PAGE
-============================== -->
+<!-- =========================
+     DASHBOARD
+========================= -->
 
 <div id="page-dashboard" class="page-section active">
-
-    <!-- HERO -->
 
     <section class="hero" id="dashboard">
 
@@ -480,6 +566,7 @@ footer p {
             </p>
 
             <div class="hero-buttons">
+
                 <a href="#" class="btn primary" data-goto="download">
                     GET STARTED
                 </a>
@@ -487,13 +574,14 @@ footer p {
                 <a href="#" class="btn secondary" data-goto="community">
                     COMMUNITY
                 </a>
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- WEBSITE STATS -->
+    <!-- STATS -->
 
     <section class="stats">
 
@@ -503,90 +591,32 @@ footer p {
         </div>
 
         <div class="stat-card">
-            <h2 id="report-count">0</h2>
-            <p>REPORTS RECEIVED</p>
+            <h2 id="server-player-count">0</h2>
+            <p>PLAYER ONLINE</p>
         </div>
 
         <div class="stat-card">
-            <h2>ONLINE</h2>
+            <h2 id="server-status">Checking...</h2>
             <p>WEBSITE STATUS</p>
         </div>
 
-    </section>
-
-    <!-- LIVE SERVER -->
-
-    <section class="section live-section" id="live-server">
-
-        <p class="section-tag">REAL TIME CONNECTION</p>
-        <h2>GROWRUSH LIVE SERVER</h2>
-
-        <p class="section-description">
-            Watch the current status of our game server.
-        </p>
-
-        <div class="live-server-card">
-
-            <div class="live-server-header">
-
-                <div>
-                    <h3>GROWRUSH STATUS</h3>
-                    <p>GTPS CLOUD</p>
-                </div>
-
-                <span id="server-status" class="server-offline">
-                    Connecting...
-                </span>
-
-            </div>
-
-            <div class="live-server-content">
-
-                <div class="live-player-box">
-                    <span class="live-dot"></span>
-                    <h2 id="server-player-count">0</h2>
-                    <p>PLAYERS ONLINE</p>
-                </div>
-
-                <div class="live-info">
-
-                    <div>
-                        <span>SERVER STATUS</span>
-                        <strong id="server-status-copy">Checking...</strong>
-                    </div>
-
-                    <div>
-                        <span>LAST UPDATE</span>
-                        <strong id="server-updated">Waiting for data...</strong>
-                    </div>
-
-                    <div>
-                        <span>CONNECTION</span>
-                        <strong>GrowRush API</strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="live-server-footer">
-                <span>LIVE SERVER MONITOR</span>
-                <span>Auto refresh: 5 seconds</span>
-            </div>
-
+        <div class="stat-card">
+            <h2 id="server-updated">Waiting...</h2>
+            <p>LAST UPDATE</p>
         </div>
 
     </section>
 
 </div>
 
-<!-- ==============================
-     COMMUNITY PAGE
-============================== -->
+<!-- =========================
+     COMMUNITY
+========================= -->
 
 <section class="section page-section" id="page-community">
 
     <p class="section-tag">BE PART OF US</p>
+
     <h2>OUR COMMUNITY</h2>
 
     <p class="section-description">
@@ -597,28 +627,36 @@ footer p {
 
         <div class="feature-card">
 
-            <h3>Discord</h3>
+            <h3>Discord Community</h3>
 
             <p>
-                Meet the community and chat with other players.
+                Meet other players, ask questions, get support,
+                and stay updated with GrowRush announcements.
             </p>
 
-            <a href="#" class="text-link">
-                JOIN COMMUNITY →
+            <a href="https://discord.gg/3dtmcVNnnC"
+               target="_blank"
+               rel="noopener"
+               class="platform-action">
+                JOIN DISCORD
             </a>
 
         </div>
 
         <div class="feature-card">
 
-            <h3>Updates</h3>
+            <h3>Announcements</h3>
 
             <p>
-                Stay informed about the latest announcements.
+                Get the latest news, updates, and information
+                from the GrowRush community.
             </p>
 
-            <a href="#" class="text-link">
-                COMING SOON →
+            <a href="https://discord.gg/3dtmcVNnnC"
+               target="_blank"
+               rel="noopener"
+               class="platform-action">
+                VIEW UPDATES
             </a>
 
         </div>
@@ -627,39 +665,106 @@ footer p {
 
 </section>
 
-<!-- ==============================
-     PLAYERS PAGE
-============================== -->
+<!-- =========================
+     FAQ
+========================= -->
 
-<section class="section players-section page-section" id="page-players">
+<section class="section page-section" id="page-faq">
 
-    <p class="section-tag">THE ADVENTURERS</p>
-    <h2>PLAYERS</h2>
+    <p class="section-tag">NEED HELP?</p>
+
+    <h2>FREQUENTLY ASKED QUESTIONS</h2>
 
     <p class="section-description">
-        Meet the GrowRush registered players.
+        Find answers to common questions about GrowRush.
     </p>
 
-    <div id="players-list" class="players-list">
-        <p>Loading players...</p>
+    <div class="faq-container">
+
+        <details class="faq-item">
+            <summary>What is GrowRush?</summary>
+            <p>
+                GrowRush is a Growtopia private server where players
+                can explore, play, and connect with the community.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>How do I join GrowRush?</summary>
+            <p>
+                Open the Download menu and follow the instructions
+                for your device to connect to the server.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Which platforms are supported?</summary>
+            <p>
+                GrowRush provides connection instructions for
+                Android, iOS, Windows, and macOS.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Why can't I connect to the server?</summary>
+            <p>
+                Make sure you followed the setup instructions
+                correctly and check the server status on the Dashboard.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Where can I get help?</summary>
+            <p>
+                Join our Discord community to ask questions
+                and get assistance from the community.
+            </p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Do I need a certificate?</summary>
+            <p>
+                Newer Growtopia versions require the GTPS Cloud
+                certificate on supported platforms. Check the
+                How to Play instructions for your device.
+            </p>
+        </details>
+
+    </div>
+
+    <div class="faq-discord">
+
+        <h3>STILL NEED HELP?</h3>
+
+        <p>
+            Join the GrowRush Discord community for support,
+            announcements, and discussions.
+        </p>
+
+        <a href="https://discord.gg/3dtmcVNnnC"
+           target="_blank"
+           rel="noopener"
+           class="platform-action">
+            JOIN OUR DISCORD
+        </a>
+
     </div>
 
 </section>
 
-<!-- ==============================
-     DOWNLOAD PAGE
-============================== -->
+<!-- =========================
+     DOWNLOAD
+========================= -->
 
 <section class="section download-section page-section" id="page-download">
 
     <p class="section-tag">START YOUR JOURNEY</p>
+
     <h2>DOWNLOAD & HOW TO PLAY</h2>
 
     <p class="section-description">
         Download Growtopia or choose your platform to learn how to connect.
     </p>
-
-    <!-- MAIN TABS -->
 
     <div class="download-main-tabs">
 
@@ -712,12 +817,10 @@ footer p {
 
     </div>
 
-    <!-- HOW TO PLAY TAB -->
+    <!-- HOW TO PLAY -->
 
     <div class="download-main-content"
          data-main-content="howtoplay">
-
-        <!-- PLATFORM SELECTOR -->
 
         <div class="platform-selector">
 
@@ -789,7 +892,7 @@ footer p {
                 <h4>3. Paste URL</h4>
 
                 <p>
-                    Click Copy URL and paste it into PowerTunnel.
+                    Paste the host URL into PowerTunnel.
                 </p>
 
                 <button type="button"
@@ -815,7 +918,7 @@ footer p {
                 <h4>5. Launch Growtopia</h4>
 
                 <p>
-                    Open the installed Growtopia.apk and click Play.
+                    Open the installed Growtopia APK and click Play.
                 </p>
 
             </div>
@@ -823,7 +926,7 @@ footer p {
             <div class="platform-note">
                 <strong>Custom APK Required</strong><br>
                 Growtopia v5.59 and newer require the GTPS Cloud Android APK
-                to connect. Installing the GTPS Root CA is no longer required
+                to connect. Installing the GTPS Root CA is not required
                 on Android.
             </div>
 
@@ -857,8 +960,6 @@ footer p {
 
             </div>
 
-            <!-- iOS CERTIFICATE -->
-
             <div class="platform-tab-content active"
                  data-tab-content="ios-certificate">
 
@@ -884,7 +985,6 @@ footer p {
 
                     <p>
                         Open the certificate link in Safari.
-                        iOS should show that a profile has been downloaded.
                     </p>
 
                     <a class="platform-action"
@@ -914,27 +1014,12 @@ footer p {
                     <p>
                         Open Settings → General → About →
                         Certificate Trust Settings.
-                        <br><br>
                         Enable Full Trust for GTPS Root CA.
-                        Installing the profile alone is not enough.
-                    </p>
-
-                </div>
-
-                <div class="platform-step">
-
-                    <h4>4. Continue Setup</h4>
-
-                    <p>
-                        Once Full Trust is enabled, continue with the
-                        GrowHosts setup in the next tab.
                     </p>
 
                 </div>
 
             </div>
-
-            <!-- iOS SETUP -->
 
             <div class="platform-tab-content"
                  data-tab-content="ios-setup">
@@ -944,7 +1029,7 @@ footer p {
                     <h4>1. Install GrowHosts</h4>
 
                     <p>
-                        Install GrowHosts on your iPhone using the TestFlight link below.
+                        Install GrowHosts on your iPhone using TestFlight.
                     </p>
 
                     <a class="platform-action"
@@ -961,7 +1046,7 @@ footer p {
                     <h4>2. Enter the Server IP</h4>
 
                     <p>
-                        Open GrowHosts and enter the server IP address in the app.
+                        Open GrowHosts and enter the server IP address.
                     </p>
 
                     <code>91.134.85.13</code>
@@ -1028,8 +1113,6 @@ footer p {
 
             </div>
 
-            <!-- WINDOWS CERTIFICATE -->
-
             <div class="platform-tab-content active"
                  data-tab-content="windows-certificate">
 
@@ -1054,7 +1137,7 @@ footer p {
                     <h4>1. Download the Certificate</h4>
 
                     <p>
-                        Download the GTPS Cloud root certificate using the button below.
+                        Download the GTPS Cloud root certificate.
                     </p>
 
                     <a class="platform-action"
@@ -1088,19 +1171,7 @@ footer p {
 
                 </div>
 
-                <div class="platform-step">
-
-                    <h4>4. Continue Setup</h4>
-
-                    <p>
-                        Continue with the Windows hosts file setup in the next tab.
-                    </p>
-
-                </div>
-
             </div>
-
-            <!-- WINDOWS HOSTS -->
 
             <div class="platform-tab-content"
                  data-tab-content="windows-hosts">
@@ -1119,9 +1190,7 @@ footer p {
 
                     <h4>2. Open hosts file</h4>
 
-                    <p>
-                        Go to File → Open and navigate to:
-                    </p>
+                    <p>Go to File → Open and navigate to:</p>
 
                     <code>C:\Windows\System32\drivers\etc\hosts</code>
 
@@ -1132,8 +1201,7 @@ footer p {
                     <h4>3. Add entries</h4>
 
                     <p>
-                        Click Copy Hosts, paste the entries at the bottom
-                        of the file, then Save (Ctrl + S).
+                        Paste the entries at the bottom of the file, then save.
                     </p>
 
                     <button type="button"
@@ -1188,8 +1256,6 @@ footer p {
                 </button>
 
             </div>
-
-            <!-- macOS CERTIFICATE -->
 
             <div class="platform-tab-content active"
                  data-tab-content="macos-certificate">
@@ -1249,19 +1315,7 @@ footer p {
 
                 </div>
 
-                <div class="platform-step">
-
-                    <h4>4. Continue Setup</h4>
-
-                    <p>
-                        Continue with the hosts setup in the next tab.
-                    </p>
-
-                </div>
-
             </div>
-
-            <!-- macOS HOSTS -->
 
             <div class="platform-tab-content"
                  data-tab-content="macos-hosts">
@@ -1291,8 +1345,8 @@ footer p {
                     <h4>3. Add entries</h4>
 
                     <p>
-                        Click Copy Hosts, paste the entries at the bottom
-                        of the file, then save with Ctrl + X, followed by Y and Enter.
+                        Paste the entries at the bottom of the file,
+                        then save with Ctrl + X, followed by Y and Enter.
                     </p>
 
                     <button type="button"
@@ -1324,13 +1378,14 @@ footer p {
 
 </section>
 
-<!-- ==============================
-     REPORT PAGE
-============================== -->
+<!-- =========================
+     REPORT
+========================= -->
 
 <section class="section report-section page-section" id="page-report">
 
     <p class="section-tag">NEED HELP?</p>
+
     <h2>SUBMIT A REPORT</h2>
 
     <p class="section-description">
@@ -1366,23 +1421,26 @@ footer p {
 
 </section>
 
-<!-- ==============================
+<!-- =========================
      FOOTER
-============================== -->
+========================= -->
 
 <footer>
-    <a href="#" class="logo" data-goto="dashboard">GROW<span>RUSH</span></a>
-    <p>© 2026 GrowRush. All rights reserved.</p>
-</footer>
 
-<!-- EXISTING APP JS -->
+    <a href="#" class="logo" data-goto="dashboard">
+        GROW<span>RUSH</span>
+    </a>
+
+    <p>© 2026 GrowRush. All rights reserved.</p>
+
+</footer>
 
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 
 <script>
-/* ==========================
-   NAVBAR & PAGE SWITCHING
-========================== */
+/* =========================
+   PAGE NAVIGATION
+========================= */
 
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
@@ -1400,9 +1458,7 @@ function showPage(pageName) {
         link.classList.remove("active");
     });
 
-    const selectedPage = document.getElementById(
-        "page-" + pageName
-    );
+    const selectedPage = document.getElementById("page-" + pageName);
 
     const selectedLink = document.querySelector(
         '[data-page="' + pageName + '"]'
@@ -1416,9 +1472,7 @@ function showPage(pageName) {
         selectedLink.classList.add("active");
     }
 
-    if (navMenu) {
-        navMenu.classList.remove("show");
-    }
+    navMenu.classList.remove("show");
 
     window.scrollTo({
         top: 0,
@@ -1426,7 +1480,7 @@ function showPage(pageName) {
     });
 }
 
-/* NAVIGATION LINKS */
+/* NAV LINKS */
 
 navLinks.forEach(link => {
 
@@ -1440,34 +1494,28 @@ navLinks.forEach(link => {
 
 });
 
-/* MENU BUTTON */
+/* MENU TOGGLE */
 
-if (menuToggle && navMenu) {
+menuToggle.addEventListener("click", function(event) {
 
-    menuToggle.addEventListener("click", function(event) {
+    event.stopPropagation();
 
-        event.stopPropagation();
+    navMenu.classList.toggle("show");
 
-        navMenu.classList.toggle("show");
+});
 
-    });
+document.addEventListener("click", function(event) {
 
-    document.addEventListener("click", function(event) {
+    if (
+        !menuToggle.contains(event.target) &&
+        !navMenu.contains(event.target)
+    ) {
+        navMenu.classList.remove("show");
+    }
 
-        if (
-            !menuToggle.contains(event.target) &&
-            !navMenu.contains(event.target)
-        ) {
+});
 
-            navMenu.classList.remove("show");
-
-        }
-
-    });
-
-}
-
-/* HERO AND FOOTER SHORTCUTS */
+/* HERO / FOOTER SHORTCUTS */
 
 document.querySelectorAll("[data-goto]").forEach(button => {
 
@@ -1485,9 +1533,9 @@ document.querySelectorAll("[data-goto]").forEach(button => {
 
 showPage("dashboard");
 
-/* ==========================
-   MAIN DOWNLOAD TABS
-========================== */
+/* =========================
+   DOWNLOAD MAIN TABS
+========================= */
 
 document.querySelectorAll(".download-main-tab").forEach(button => {
 
@@ -1517,9 +1565,9 @@ document.querySelectorAll(".download-main-tab").forEach(button => {
 
 });
 
-/* ==========================
+/* =========================
    PLATFORM SELECTOR
-========================== */
+========================= */
 
 document.querySelectorAll(".platform-btn").forEach(button => {
 
@@ -1531,9 +1579,7 @@ document.querySelectorAll(".platform-btn").forEach(button => {
             btn.classList.remove("active");
         });
 
-        document.querySelectorAll(
-            '[id^="platform-"]'
-        ).forEach(panel => {
+        document.querySelectorAll('[id^="platform-"]').forEach(panel => {
             panel.classList.remove("active");
         });
 
@@ -1551,9 +1597,9 @@ document.querySelectorAll(".platform-btn").forEach(button => {
 
 });
 
-/* ==========================
-   NESTED PLATFORM TABS
-========================== */
+/* =========================
+   CERTIFICATE / SETUP TABS
+========================= */
 
 document.querySelectorAll(".platform-tab").forEach(button => {
 
@@ -1588,9 +1634,9 @@ document.querySelectorAll(".platform-tab").forEach(button => {
 
 });
 
-/* ==========================
+/* =========================
    COPY BUTTONS
-========================== */
+========================= */
 
 document.querySelectorAll(".copy-action").forEach(button => {
 
@@ -1632,27 +1678,31 @@ document.querySelectorAll(".copy-action").forEach(button => {
         }
 
         setTimeout(() => {
-
             this.textContent = originalText;
-
         }, 1800);
 
     });
 
 });
 
-/* ==========================
-   SERVER STATUS SYNCHRONIZATION
-========================== */
+/* =========================
+   WEBSITE STATUS DISPLAY
+========================= */
 
 setInterval(() => {
 
     const status = document.getElementById("server-status");
 
-    const copy = document.getElementById("server-status-copy");
+    if (!status) return;
 
-    if (status && copy) {
-        copy.textContent = status.textContent;
+    const value = status.textContent.trim().toLowerCase();
+
+    if (value.includes("online")) {
+        status.style.color = "#00e5a0";
+    } else if (value.includes("offline")) {
+        status.style.color = "#ff5b70";
+    } else {
+        status.style.color = "#ffc46b";
     }
 
 }, 1000);
