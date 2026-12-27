@@ -453,93 +453,147 @@
 
     <!-- iOS -->
 
+    
+    <!-- iOS -->
+
     <div class="platform-panel" id="platform-ios">
 
         <h3>iOS — HOW TO PLAY</h3>
         <p class="platform-subtitle">
-            Follow these steps to connect to GrowRush on your iPhone.
+            Complete the certificate installation and GrowHosts setup.
         </p>
 
-        <div class="certificate-warning">
-            <strong>Certificate Required — Growtopia v5.59+</strong>
-            Newer Growtopia versions require the GTPS Cloud certificate
-            to be trusted before connecting on this platform.
-            <br><br>
-            <b>Security notice:</b> Only install the certificate downloaded
-            directly from GTPS Cloud. Never install a certificate sent
-            to you by another player or an unknown website.
-            <br><br>
-            <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
-               target="_blank" rel="noopener">
-                DOWNLOAD GTPS CLOUD CERTIFICATE
-            </a>
-        </div>
+        <div class="platform-tabs">
+            <button class="platform-tab active"
+                    data-tab-group="ios"
+                    data-tab="certificate">
+                CERTIFICATE
+            </button>
 
-        <div class="platform-step">
-            <h4>1. Install GrowHosts</h4>
-            <p>
-                Open the TestFlight link on your iPhone and install GrowHosts.
-            </p>
-            <a class="platform-action"
-               href="https://testflight.apple.com/join/AUT1cfFF"
-               target="_blank" rel="noopener">
-                INSTALL GROWHOSTS
-            </a>
-        </div>
-
-        <div class="platform-step">
-            <h4>2. Download the Certificate</h4>
-            <p>
-                Open the GTPS Cloud certificate link using Safari.
-                iOS should show a notification that a profile has been downloaded.
-            </p>
-            <a class="platform-action"
-               href="https://dash.gtps.cloud/gtps-root-ca.crt"
-               target="_blank" rel="noopener">
-                DOWNLOAD CERTIFICATE
-            </a>
-        </div>
-
-        <div class="platform-step">
-            <h4>3. Install the Profile</h4>
-            <p>
-                Open Settings → General → VPN & Device Management.
-                Select the downloaded GTPS Cloud profile and tap Install.
-            </p>
-        </div>
-
-        <div class="platform-step">
-            <h4>4. Enable Full Trust</h4>
-            <p>
-                Open Settings → General → About → Certificate Trust Settings.
-                Find GTPS Root CA and enable Full Trust.
-                Installing the profile alone is not enough.
-            </p>
-        </div>
-
-        <div class="platform-step">
-            <h4>5. Enter the Server IP</h4>
-            <p>
-                Open GrowHosts and enter the GrowRush server IP address.
-            </p>
-            <button class="platform-action copy-action"
-                    data-copy="91.134.85.13">
-                COPY SERVER IP
+            <button class="platform-tab"
+                    data-tab-group="ios"
+                    data-tab="setup">
+                SETUP
             </button>
         </div>
 
-        <div class="platform-step">
-            <h4>6. Connect</h4>
-            <p>
-                Press Connect in GrowHosts.
-            </p>
+        <!-- iOS CERTIFICATE -->
+
+        <div class="platform-tab-content active"
+             data-tab-content="ios-certificate">
+
+            <div class="certificate-warning">
+                <strong>Certificate Required — Growtopia v5.59+</strong>
+
+                Newer Growtopia versions require the GTPS Cloud certificate
+                to be trusted before connecting on this platform.
+
+                <br><br>
+
+                <b>Security notice:</b>
+                Only install the certificate downloaded directly from
+                GTPS Cloud. Never install a certificate sent to you by
+                another player or an unknown website.
+
+                <br><br>
+
+                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
+                   target="_blank" rel="noopener">
+                    DOWNLOAD CERTIFICATE
+                </a>
+            </div>
+
+            <div class="platform-step">
+                <h4>1. Download the Certificate</h4>
+                <p>
+                    Open the certificate link in Safari.
+                    iOS should show that a profile has been downloaded.
+                </p>
+
+                <a class="platform-action"
+                   href="https://dash.gtps.cloud/gtps-root-ca.crt"
+                   target="_blank" rel="noopener">
+                    DOWNLOAD CERTIFICATE
+                </a>
+            </div>
+
+            <div class="platform-step">
+                <h4>2. Install the Profile</h4>
+                <p>
+                    Open Settings → General → VPN & Device Management.
+                    Select the downloaded GTPS Cloud profile → Install.
+                </p>
+            </div>
+
+            <div class="platform-step">
+                <h4>3. Enable Full Trust</h4>
+                <p>
+                    Open Settings → General → About →
+                    Certificate Trust Settings.
+                    <br><br>
+                    Enable Full Trust for GTPS Root CA.
+                    Installing the profile alone is not enough.
+                </p>
+            </div>
+
+            <div class="platform-step">
+                <h4>4. Continue Setup</h4>
+                <p>
+                    Once Full Trust is enabled, continue with the
+                    GrowHosts setup in the next tab.
+                </p>
+            </div>
+
         </div>
 
-        <div class="platform-step">
-            <h4>7. Launch Growtopia</h4>
-            <p>
-                Once connected, open Growtopia and tap Play.
-            </p>
+        <!-- iOS SETUP -->
+
+        <div class="platform-tab-content"
+             data-tab-content="ios-setup">
+
+            <div class="platform-step">
+                <h4>1. Install GrowHosts</h4>
+                <p>
+                    Install GrowHosts on your iPhone using the TestFlight link below.
+                </p>
+
+                <a class="platform-action"
+                   href="https://testflight.apple.com/join/AUT1cfFF"
+                   target="_blank" rel="noopener">
+                    INSTALL GROWHOSTS
+                </a>
+            </div>
+
+            <div class="platform-step">
+                <h4>2. Enter the Server IP</h4>
+                <p>
+                    Open GrowHosts and enter the server IP address in the app.
+                </p>
+
+                <code>91.134.85.13</code>
+
+                <br>
+
+                <button class="platform-action copy-action"
+                        data-copy="91.134.85.13">
+                    COPY SERVER IP
+                </button>
+            </div>
+
+            <div class="platform-step">
+                <h4>3. Connect</h4>
+                <p>
+                    Press Connect in GrowHosts.
+                </p>
+            </div>
+
+            <div class="platform-step">
+                <h4>4. Launch Growtopia</h4>
+                <p>
+                    Once connected, open Growtopia and tap Play.
+                </p>
+            </div>
+
         </div>
 
     </div>
