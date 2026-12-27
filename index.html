@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowRush | Fantasy Gaming</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">GROW<span>RUSH</span></a>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#community">Community</a>
+        <a href="#players">Players</a>
+        <a href="#download">Download</a>
+        <a href="#report">Report</a>
+    </nav>
+</header>
+
+<section class="hero" id="dashboard">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO THE WORLD</p>
+        <h1>EXPLORE THE<br><span>UNKNOWN</span></h1>
+        <p class="hero-description">
+            Enter a new adventure. Discover worlds, meet players,
+            and become part of the GrowRush community.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#download" class="btn primary">GET STARTED</a>
+            <a href="#community" class="btn secondary">COMMUNITY</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 id="player-count">0</h2>
+        <p>REGISTERED PLAYERS</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="report-count">0</h2>
+        <p>REPORTS RECEIVED</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>ONLINE</h2>
+        <p>WEBSITE STATUS</p>
+    </div>
+</section>
+
+<section class="section" id="community">
+    <p class="section-tag">BE PART OF US</p>
+    <h2>OUR COMMUNITY</h2>
+
+    <p class="section-description">
+        Connect with other players and stay updated with GrowRush.
+    </p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Discord</h3>
+            <p>Meet the community and chat with other players.</p>
+            <a href="#" class="text-link">JOIN COMMUNITY →</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Updates</h3>
+            <p>Stay informed about the latest announcements.</p>
+            <a href="#" class="text-link">COMING SOON →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section players-section" id="players">
+    <p class="section-tag">THE ADVENTURERS</p>
+    <h2>PLAYERS</h2>
+    <p class="section-description">Meet the GrowRush registered players.</p>
+
+    <div id="players-list" class="players-list">
+        <p>Loading players...</p>
+    </div>
+</section>
+
+<section class="section download-section" id="download">
+    <p class="section-tag">START YOUR JOURNEY</p>
+    <h2>DOWNLOAD</h2>
+    <p class="section-description">
+        Get ready to explore the world of GrowRush.
+    </p>
+
+    <a href="#" class="btn primary">DOWNLOAD CLIENT</a>
+    <p class="small-note">Download link will be available soon.</p>
+</section>
+
+<section class="section report-section" id="report">
+    <p class="section-tag">NEED HELP?</p>
+    <h2>SUBMIT A REPORT</h2>
+    <p class="section-description">
+        Found a problem? Send us a report.
+    </p>
+
+    <form id="report-form">
+        <input type="text" id="username" placeholder="Your username" required>
+
+        <select id="category" required>
+            <option value="">Select category</option>
+            <option value="Bug">Bug</option>
+            <option value="Player">Player</option>
+            <option value="Website">Website</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <textarea id="message" placeholder="Describe your problem..." required></textarea>
+
+        <button type="submit" class="btn primary">SEND REPORT</button>
+        <p id="report-result"></p>
+    </form>
+</section>
+
+<footer>
+    <a href="/" class="logo">GROW<span>RUSH</span></a>
+    <p>© 2026 GrowRush. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
