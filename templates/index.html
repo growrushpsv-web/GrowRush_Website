@@ -14,9 +14,9 @@
 
         .platform-selector {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 14px;
-            max-width: 850px;
+            max-width: 1050px;
             margin: 35px auto;
         }
 
@@ -180,15 +180,15 @@
             font-size: 15px;
         }
 
-        .certificate-warning a {
-            color: #00e5ff;
-            font-weight: 800;
-            text-decoration: underline;
-        }
-
         .platform-subtitle {
             color: #9bb4ce;
             margin-bottom: 20px;
+        }
+
+        @media(max-width: 850px) {
+            .platform-selector {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         @media(max-width: 650px) {
@@ -369,6 +369,8 @@
         Choose your platform and follow the instructions to connect to GrowRush.
     </p>
 
+    <!-- MAIN PLATFORM SELECTOR -->
+
     <div class="platform-selector">
 
         <button class="platform-btn active" data-platform="android">
@@ -385,6 +387,10 @@
 
         <button class="platform-btn" data-platform="macos">
             macOS
+        </button>
+
+        <button class="platform-btn" data-platform="apk">
+            DOWNLOAD APK
         </button>
 
     </div>
@@ -453,9 +459,6 @@
 
     <!-- iOS -->
 
-    
-    <!-- iOS -->
-
     <div class="platform-panel" id="platform-ios">
 
         <h3>iOS — HOW TO PLAY</h3>
@@ -494,13 +497,6 @@
                 Only install the certificate downloaded directly from
                 GTPS Cloud. Never install a certificate sent to you by
                 another player or an unknown website.
-
-                <br><br>
-
-                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD CERTIFICATE
-                </a>
             </div>
 
             <div class="platform-step">
@@ -632,11 +628,6 @@
                 <b>Security notice:</b> Only install the certificate downloaded
                 directly from GTPS Cloud. Never install a certificate sent
                 to you by another player or an unknown website.
-                <br><br>
-                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD GTPS CLOUD CERTIFICATE
-                </a>
             </div>
 
             <div class="platform-step">
@@ -752,11 +743,6 @@
                 <b>Security notice:</b> Only install the certificate downloaded
                 directly from GTPS Cloud. Never install a certificate sent
                 to you by another player or an unknown website.
-                <br><br>
-                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
-                   target="_blank" rel="noopener">
-                    DOWNLOAD GTPS CLOUD CERTIFICATE
-                </a>
             </div>
 
             <div class="platform-step">
@@ -836,6 +822,34 @@
 
     </div>
 
+    <!-- DOWNLOAD APK - SEPARATE MAIN TAB -->
+
+    <div class="platform-panel" id="platform-apk">
+
+        <h3>GROWTOPIA APK DOWNLOAD</h3>
+
+        <p class="platform-subtitle">
+            Download GrowtopiaFixed.apk for Android.
+        </p>
+
+        <div class="platform-step">
+            <h4>GrowtopiaFixed.apk</h4>
+
+            <p>
+                Download the GrowRush-compatible Growtopia APK
+                using the button below.
+            </p>
+
+            <a class="platform-action"
+               href="https://www.mediafire.com/file/wglv6eeqzfnvdk6/GrowtopiaFixed.apk/file"
+               target="_blank"
+               rel="noopener">
+                DOWNLOAD GROWTOPIA APK
+            </a>
+        </div>
+
+    </div>
+
 </section>
 
 <!-- REPORT -->
@@ -877,7 +891,7 @@
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 
 <script>
-    // PLATFORM SELECTOR
+    // MAIN PLATFORM SELECTOR
     document.querySelectorAll(".platform-btn").forEach(button => {
         button.addEventListener("click", function() {
             const platform = this.dataset.platform;
@@ -900,7 +914,7 @@
         });
     });
 
-    // WINDOWS AND MACOS TABS
+    // NESTED PLATFORM TABS
     document.querySelectorAll(".platform-tab").forEach(button => {
         button.addEventListener("click", function() {
             const group = this.dataset.tabGroup;
