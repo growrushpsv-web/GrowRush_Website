@@ -1,102 +1,133 @@
 
-from flask import Flask, render_template, request, jsonify
-import sqlite3
 import os
-from datetime import datetime
+from datetime import datetime, timezone
+
+import psycopg
+from psycopg.rows import dict_row
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
-DATABASE = "growrush.db"
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 
 def get_db():
-    conn = sqlite3.connect(DATABASE)
-    conn.row_factory = sqlite3.Row
-    return conn
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL belum dikonfigurasi")
+
+    return psycopg.connect(
+        DATABASE_URL,
+        sslmode="require",
+        row_factory=dict_row
+    )
+
 
 def init_db():
     conn = get_db()
 
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS reports (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL,
-            category TEXT NOT NULL,
-            message TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        )
-    """)
+    try:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS reports (
+                id BIGSERIAL PRIMARY KEY,
+                username VARCHAR(40) NOT NULL,
+                category VARCHAR(100) NOT NULL,
+                message TEXT NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL
+            )
+        """)
 
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS players (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL UNIQUE,
-            created_at TEXT NOT NULL
-        )
-    """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS players (
+                id BIGSERIAL PRIMARY KEY,
+                username VARCHAR(40) UNIQUE NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL
+            )
+        """)
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
+
+
+@app.before_request
+def prepare_database():
+    init_db()
+
 
 @app.route("/")
 def index():
     return render_template("index.html")
 
+
 @app.route("/api/stats")
 def stats():
     conn = get_db()
 
-    players = conn.execute(
-        "SELECT COUNT(*) FROM players"
-    ).fetchone()[0]
+    try:
+        players = conn.execute(
+            "SELECT COUNT(*) AS total FROM players"
+        ).fetchone()["total"]
 
-    reports = conn.execute(
-        "SELECT COUNT(*) FROM reports"
-    ).fetchone()[0]
+        reports = conn.execute(
+            "SELECT COUNT(*) AS total FROM reports"
+        ).fetchone()["total"]
 
-    conn.close()
+        return jsonify({
+            "players": players,
+            "reports": reports,
+            "status": "Online"
+        })
+    finally:
+        conn.close()
 
-    return jsonify({
-        "players": players,
-        "reports": reports,
-        "status": "Online"
-    })
 
 @app.route("/api/players", methods=["GET"])
 def get_players():
     conn = get_db()
 
-    players = conn.execute(
-        "SELECT username, created_at FROM players ORDER BY id DESC"
-    ).fetchall()
+    try:
+        players = conn.execute("""
+            SELECT username, created_at
+            FROM players
+            ORDER BY id DESC
+        """).fetchall()
 
-    conn.close()
+        return jsonify([
+            {
+                "username": p["username"],
+                "created_at": p["created_at"].isoformat()
+            }
+            for p in players
+        ])
+    finally:
+        conn.close()
 
-    return jsonify([dict(player) for player in players])
 
 @app.route("/api/players", methods=["POST"])
 def add_player():
     data = request.get_json(silent=True) or {}
-
     username = data.get("username", "").strip()
 
-    if not username:
-        return jsonify({"error": "Username wajib diisi"}), 400
+    if not username or len(username) > 40:
+        return jsonify({"error": "Username tidak valid"}), 400
 
     conn = get_db()
 
     try:
-        conn.execute(
-            "INSERT INTO players (username, created_at) VALUES (?, ?)",
-            (username, datetime.now().isoformat())
-        )
+        conn.execute("""
+            INSERT INTO players (username, created_at)
+            VALUES (%s, %s)
+        """, (username, datetime.now(timezone.utc)))
+
         conn.commit()
-    except sqlite3.IntegrityError:
-        conn.close()
+
+        return jsonify({"success": True})
+    except psycopg.errors.UniqueViolation:
+        conn.rollback()
         return jsonify({"error": "Username sudah terdaftar"}), 409
+    finally:
+        conn.close()
 
-    conn.close()
-
-    return jsonify({"success": True})
 
 @app.route("/api/report", methods=["POST"])
 def submit_report():
@@ -114,22 +145,33 @@ def submit_report():
 
     conn = get_db()
 
-    conn.execute(
-        """INSERT INTO reports
-        (username, category, message, created_at)
-        VALUES (?, ?, ?, ?)""",
-        (username, category, message, datetime.now().isoformat())
-    )
+    try:
+        conn.execute("""
+            INSERT INTO reports
+            (username, category, message, created_at)
+            VALUES (%s, %s, %s, %s)
+        """, (
+            username,
+            category,
+            message,
+            datetime.now(timezone.utc)
+        ))
 
-    conn.commit()
-    conn.close()
+        conn.commit()
 
-    return jsonify({"success": True})
+        return jsonify({"success": True})
+    finally:
+        conn.close()
+
 
 @app.route("/health")
 def health():
     return jsonify({"status": "healthy"})
 
+
 if __name__ == "__main__":
-    init_db()
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)), debug=False)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 5000)),
+        debug=False
+    )
