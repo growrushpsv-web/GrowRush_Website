@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        /* DOWNLOAD PLATFORM SYSTEM */
         .download-section {
             background: #070d1b;
         }
@@ -160,6 +159,31 @@
             color: #bdcfe3;
             line-height: 1.6;
             font-size: 13px;
+        }
+
+        .certificate-warning {
+            margin: 0 0 22px;
+            padding: 17px;
+            background: rgba(255, 155, 45, .09);
+            border: 1px solid rgba(255, 155, 45, .45);
+            border-left: 4px solid #ff9b2d;
+            border-radius: 9px;
+            color: #f0dfc9;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .certificate-warning strong {
+            display: block;
+            color: #ffbd70;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .certificate-warning a {
+            color: #00e5ff;
+            font-weight: 800;
+            text-decoration: underline;
         }
 
         .platform-subtitle {
@@ -345,8 +369,6 @@
         Choose your platform and follow the instructions to connect to GrowRush.
     </p>
 
-    <!-- PLATFORM SELECTOR -->
-
     <div class="platform-selector">
 
         <button class="platform-btn active" data-platform="android">
@@ -429,7 +451,7 @@
 
     </div>
 
-    <!-- IOS -->
+    <!-- iOS -->
 
     <div class="platform-panel" id="platform-ios">
 
@@ -438,20 +460,67 @@
             Follow these steps to connect to GrowRush on your iPhone.
         </p>
 
+        <div class="certificate-warning">
+            <strong>Certificate Required — Growtopia v5.59+</strong>
+            Newer Growtopia versions require the GTPS Cloud certificate
+            to be trusted before connecting on this platform.
+            <br><br>
+            <b>Security notice:</b> Only install the certificate downloaded
+            directly from GTPS Cloud. Never install a certificate sent
+            to you by another player or an unknown website.
+            <br><br>
+            <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
+               target="_blank" rel="noopener">
+                DOWNLOAD GTPS CLOUD CERTIFICATE
+            </a>
+        </div>
+
         <div class="platform-step">
             <h4>1. Install GrowHosts</h4>
             <p>
-                Install GrowHosts on your iPhone using the TestFlight link.
+                Open the TestFlight link on your iPhone and install GrowHosts.
             </p>
-            <p class="platform-note">
-                TestFlight installation link has not been provided yet.
+            <a class="platform-action"
+               href="https://testflight.apple.com/join/AUT1cfFF"
+               target="_blank" rel="noopener">
+                INSTALL GROWHOSTS
+            </a>
+        </div>
+
+        <div class="platform-step">
+            <h4>2. Download the Certificate</h4>
+            <p>
+                Open the GTPS Cloud certificate link using Safari.
+                iOS should show a notification that a profile has been downloaded.
+            </p>
+            <a class="platform-action"
+               href="https://dash.gtps.cloud/gtps-root-ca.crt"
+               target="_blank" rel="noopener">
+                DOWNLOAD CERTIFICATE
+            </a>
+        </div>
+
+        <div class="platform-step">
+            <h4>3. Install the Profile</h4>
+            <p>
+                Open Settings → General → VPN & Device Management.
+                Select the downloaded GTPS Cloud profile and tap Install.
             </p>
         </div>
 
         <div class="platform-step">
-            <h4>2. Enter the Server IP</h4>
+            <h4>4. Enable Full Trust</h4>
             <p>
-                Open GrowHosts and enter the server IP address in the app.
+                Open Settings → General → About → Certificate Trust Settings.
+                Find GTPS Root CA and enable Full Trust.
+                Installing the profile alone is not enough.
+            </p>
+        </div>
+
+        <div class="platform-step">
+            <h4>5. Enter the Server IP</h4>
+            <p>
+                Open GrowHosts and enter the GrowRush server IP address.
             </p>
             <button class="platform-action copy-action"
                     data-copy="91.134.85.13">
@@ -460,14 +529,14 @@
         </div>
 
         <div class="platform-step">
-            <h4>3. Connect</h4>
+            <h4>6. Connect</h4>
             <p>
                 Press Connect in GrowHosts.
             </p>
         </div>
 
         <div class="platform-step">
-            <h4>4. Launch Growtopia</h4>
+            <h4>7. Launch Growtopia</h4>
             <p>
                 Once connected, open Growtopia and tap Play.
             </p>
@@ -498,10 +567,23 @@
             </button>
         </div>
 
-        <!-- WINDOWS CERTIFICATE -->
-
         <div class="platform-tab-content active"
              data-tab-content="windows-certificate">
+
+            <div class="certificate-warning">
+                <strong>Certificate Required — Growtopia v5.59+</strong>
+                Newer Growtopia versions require the GTPS Cloud certificate
+                to be trusted before connecting on this platform.
+                <br><br>
+                <b>Security notice:</b> Only install the certificate downloaded
+                directly from GTPS Cloud. Never install a certificate sent
+                to you by another player or an unknown website.
+                <br><br>
+                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
+                   target="_blank" rel="noopener">
+                    DOWNLOAD GTPS CLOUD CERTIFICATE
+                </a>
+            </div>
 
             <div class="platform-step">
                 <h4>1. Download the Certificate</h4>
@@ -539,8 +621,6 @@
             </div>
 
         </div>
-
-        <!-- WINDOWS HOSTS -->
 
         <div class="platform-tab-content"
              data-tab-content="windows-hosts">
@@ -607,10 +687,23 @@
             </button>
         </div>
 
-        <!-- MACOS CERTIFICATE -->
-
         <div class="platform-tab-content active"
              data-tab-content="macos-certificate">
+
+            <div class="certificate-warning">
+                <strong>Certificate Required — Growtopia v5.59+</strong>
+                Newer Growtopia versions require the GTPS Cloud certificate
+                to be trusted before connecting on this platform.
+                <br><br>
+                <b>Security notice:</b> Only install the certificate downloaded
+                directly from GTPS Cloud. Never install a certificate sent
+                to you by another player or an unknown website.
+                <br><br>
+                <a href="https://dash.gtps.cloud/gtps-root-ca.crt"
+                   target="_blank" rel="noopener">
+                    DOWNLOAD GTPS CLOUD CERTIFICATE
+                </a>
+            </div>
 
             <div class="platform-step">
                 <h4>1. Download the Certificate</h4>
@@ -648,8 +741,6 @@
             </div>
 
         </div>
-
-        <!-- MACOS HOSTS -->
 
         <div class="platform-tab-content"
              data-tab-content="macos-hosts">
@@ -789,17 +880,11 @@
     document.querySelectorAll(".copy-action").forEach(button => {
         button.addEventListener("click", async function() {
             const text = this.dataset.copy;
+            const originalText = this.textContent;
 
             try {
                 await navigator.clipboard.writeText(text);
-
-                const originalText = this.textContent;
                 this.textContent = "COPIED!";
-
-                setTimeout(() => {
-                    this.textContent = originalText;
-                }, 1800);
-
             } catch (error) {
                 const temporary = document.createElement("textarea");
                 temporary.value = text;
@@ -814,11 +899,11 @@
                 }
 
                 temporary.remove();
-
-                setTimeout(() => {
-                    this.textContent = "COPY";
-                }, 1800);
             }
+
+            setTimeout(() => {
+                this.textContent = originalText;
+            }, 1800);
         });
     });
 
