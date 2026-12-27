@@ -1428,40 +1428,98 @@ if (status && copy) {
 </body>
 </html>
 </CodeBlock>
-Hasil susunan tab
-<box border radius="lg" padding={3} gap={3}>
-  **Navbar Android**
-  <row gap={2} wrap="wrap">
-    {#each ["Dashboard","Community","Players","Download","Report"] as item}
-      <box background="surface-secondary" radius="md" padding={{x:3,y:2}}>
-        <text size="xs" weight="semibold">{item}</text>
-      </box>
-    {/each}
-  </row>
-  <divider color="subtle"/>
-  **Menu Download**
-  <grid columns={2} gap={2}>
-    <grid-item>
-      <box background="rgba(0,217,255,0.12)" border={{size:1,color:"#00d9ff"}} radius="md" padding={3}>
-        <text color="#00d9ff" weight="bold" textAlign="center">DOWNLOAD</text>
-      </box>
-    </grid-item>
-    <grid-item>
-      <box background="surface-secondary" radius="md" padding={3}>
-        <text weight="bold" textAlign="center">HOW TO PLAY</text>
-      </box>
-    </grid-item>
-  </grid>
-  <text color="secondary" size="xs">DOWNLOAD berisi APK. HOW TO PLAY berisi panduan platform.</text>
-  <divider color="subtle"/>
-  **Platform di HOW TO PLAY**
-  <grid columns={2} gap={2}>
-    {#each ["ANDROID","iOS","WINDOWS","macOS"] as item}
-      <grid-item>
-        <box background="surface-secondary" radius="md" padding={3}>
-          <text weight="semibold" textAlign="center">{item}</text>
-        </box>
-      </grid-item>
-    {/each}
-  </grid>
-</box>
+
+<!-- TAB PREVIEW -->
+<div class="tab-preview">
+    <h3>Navbar Android</h3>
+
+    <div class="preview-navbar">
+        <span>Dashboard</span>
+        <span>Community</span>
+        <span>Players</span>
+        <span>Download</span>
+        <span>Report</span>
+    </div>
+
+    <hr>
+
+    <h3>Menu Download</h3>
+
+    <div class="preview-grid">
+        <div class="preview-item active">DOWNLOAD</div>
+        <div class="preview-item">HOW TO PLAY</div>
+    </div>
+
+    <p>DOWNLOAD berisi APK. HOW TO PLAY berisi panduan platform.</p>
+
+    <hr>
+
+    <h3>Platform di HOW TO PLAY</h3>
+
+    <div class="preview-grid">
+        <div class="preview-item">ANDROID</div>
+        <div class="preview-item">iOS</div>
+        <div class="preview-item">WINDOWS</div>
+        <div class="preview-item">macOS</div>
+    </div>
+</div>
+
+<style>
+.tab-preview {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #070d1b;
+    border: 1px solid rgba(0,217,255,.25);
+    border-radius: 14px;
+    color: #eaf7ff;
+}
+
+.tab-preview h3 {
+    color: #00d9ff;
+    margin-bottom: 14px;
+}
+
+.preview-navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.preview-navbar span,
+.preview-item {
+    padding: 12px;
+    background: #101f3a;
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 8px;
+    color: #d5e5f5;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.preview-item.active {
+    color: #00d9ff;
+    border-color: #00d9ff;
+    background: rgba(0,217,255,.12);
+}
+
+.tab-preview p {
+    color: #bdcfe3;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.tab-preview hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    margin: 20px 0;
+}
+</style>
+
