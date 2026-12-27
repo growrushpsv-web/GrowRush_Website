@@ -550,4 +550,153 @@ footer p {
         flex-direction: column;
     }
 }
+
+```css
+/* =================================
+   GROWRUSH - TEXT VISIBILITY FIX
+================================= */
+
+/* Warna teks utama */
+body {
+    color: #eaf6ff;
+}
+
+p {
+    color: #b9cde3;
+}
+
+/* Judul */
+h1, h2, h3, h4 {
+    color: #f4faff;
+}
+
+/* Hero */
+.hero h1 {
+    color: #ffffff;
+}
+
+.hero h1 span {
+    color: #00d9ff;
+    text-shadow: 0 0 18px rgba(0, 217, 255, .7);
+}
+
+.hero-description {
+    color: #d4e7f8;
+}
+
+/* Section */
+.section h2 {
+    color: #ffffff;
+}
+
+.section-description {
+    color: #b9cde3;
+}
+
+.section-tag,
+.tagline {
+    color: #00d9ff;
+}
+
+/* Navbar */
+.navbar nav a {
+    color: #c4d8ee;
+}
+
+.navbar nav a:hover {
+    color: #00d9ff;
+}
+
+/* Community */
+.feature-card h3 {
+    color: #00d9ff;
+}
+
+.feature-card p {
+    color: #c4d8ee;
+}
+
+.text-link {
+    color: #00e5ff;
+}
+
+/* Players */
+.player-card {
+    color: #eaf6ff;
+}
+
+/* Statistics */
+.stat-card h2 {
+    color: #00e5ff;
+}
+
+.stat-card p {
+    color: #c4d8ee;
+}
+
+/* Download */
+.small-note {
+    color: #c4d8ee;
+}
+
+/* Form */
+input, select, textarea {
+    color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9bb4ce;
+    opacity: 1;
+}
+
+select option {
+    color: #ffffff;
+    background: #101f3a;
+}
+
+#report-result {
+    color: #00e5ff;
+}
+
+/* Live Server */
+.live-server-header h3 {
+    color: #ffffff;
+}
+
+.live-server-header p,
+.live-info span,
+.live-server-footer {
+    color: #b9cde3;
+}
+
+.live-info strong {
+    color: #ffffff;
+}
+
+.live-player-box h2 {
+    color: #00e5ff;
+}
+
+.live-player-box p {
+    color: #b9cde3;
+}
+
+/* Footer */
+footer p {
+    color: #b9cde3;
+}
+
+footer .logo {
+    color: #ffffff;
+}
+
+/* Button */
+.btn.primary {
+    color: #041426;
+}
+
+.btn.secondary {
+    color: #eaf6ff;
+}
 ```
