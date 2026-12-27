@@ -345,6 +345,108 @@ def health():
     return jsonify({"status": "healthy"})
 
 
+
+# ==============================
+# GROWRUSH LIVE SERVER API
+# ==============================
+
+import os
+import hmac
+from flask import request, jsonify
+from datetime import datetime, timezone
+
+GROWRUSH_API_KEY = os.getenv("GROWRUSH_API_KEY")
+
+
+@app.route("/api/server/update", methods=["POST"])
+def update_server_status():
+    if not GROWRUSH_API_KEY:
+        return jsonify({"error": "API key belum dikonfigurasi"}), 500
+
+    supplied_key = request.headers.get("X-GrowRush-Key", "")
+
+    if not hmac.compare_digest(supplied_key, GROWRUSH_API_KEY):
+        return jsonify({"error": "Unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+
+    try:
+        online = int(data.get("online_players", 0))
+
+        if online < 0 or online > 100000:
+            raise ValueError()
+
+    except (TypeError, ValueError):
+        return jsonify({"error": "Jumlah pemain tidak valid"}), 400
+
+    conn = get_db()
+
+    try:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS server_status (
+                id INTEGER PRIMARY KEY,
+                online_players INTEGER NOT NULL,
+                server_status VARCHAR(20) NOT NULL,
+                updated_at TIMESTAMPTZ NOT NULL
+            )
+        """)
+
+        conn.execute("""
+            INSERT INTO server_status
+            (id, online_players, server_status, updated_at)
+            VALUES (1, %s, 'Online', %s)
+            ON CONFLICT (id) DO UPDATE SET
+                online_players = EXCLUDED.online_players,
+                server_status = EXCLUDED.server_status,
+                updated_at = EXCLUDED.updated_at
+        """, (online, datetime.now(timezone.utc)))
+
+        conn.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "GrowRush server data updated"
+        })
+
+    finally:
+        conn.close()
+
+
+@app.route("/api/server/status")
+def get_server_status():
+    conn = get_db()
+
+    try:
+        result = conn.execute("""
+            SELECT online_players, server_status, updated_at
+            FROM server_status
+            WHERE id = 1
+        """).fetchone()
+
+        if not result:
+            return jsonify({
+                "status": "Waiting for server",
+                "online_players": 0,
+                "updated_at": None
+            })
+
+        updated = result["updated_at"]
+        age = (datetime.now(timezone.utc) - updated).total_seconds()
+
+        return jsonify({
+            "status": (
+                "Online" if age < 60 else "Offline"
+            ),
+            "online_players": (
+                result["online_players"] if age < 60 else 0
+            ),
+            "updated_at": updated.isoformat()
+        })
+
+    finally:
+        conn.close()
+
+
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
